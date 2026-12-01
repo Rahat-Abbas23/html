@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 7: internationalisation in HTML — lang, dir, bdi and bdo, for pages that mix English and Urdu.">
+  <title>Day 7 - Topic 4: Internationalisation</title>
+</head>
+<body>
+  <h1>Day 7: Internationalisation — lang, dir and bidi text</h1>
+  <p>Days 2 and 6 already used <code>lang="ur" dir="rtl"</code> for one Urdu line. This file explains why that matters, and what to do when English and Urdu share a sentence.</p>
+
+  <h2>1. lang: tell the browser what language this is</h2>
+  <p lang="ur" dir="rtl">میرا نام راحت عباس ہے۔ میں دنیور، گلگت سے ہوں اور SATA Technologies میں کام کرتا ہوں۔</p>
+  <p>The <code>lang</code> attribute changes pronunciation for screen readers, picks the right font and spellchecker, and helps search engines. Set it on <code>&lt;html&gt;</code> for the page's main language, then again on any part written in another language — like the Urdu paragraph above.</p>
+  <p>Common codes: <code>en</code> English, <code>ur</code> Urdu, <code>ar</code> Arabic. A region goes after a hyphen: <code>en-GB</code>, <code>ur-PK</code>.</p>
+
+  <h2>2. dir: right-to-left text</h2>
+  <p dir="rtl">یہ پیراگراف دائیں سے بائیں لکھا گیا ہے۔</p>
+  <p><code>dir="rtl"</code> flips the reading direction. Do not fake it with CSS alignment alone — direction affects punctuation, lists and form controls too. Most Urdu and Arabic text needs <code>dir="rtl"</code>; English needs <code>dir="ltr"</code> (the default).</p>
+
+  <h2>3. bdi: isolate a name or value inside other text</h2>
+  <p>Without <code>&lt;bdi&gt;</code>, a username or number at the edge of an RTL sentence can jump to the wrong end. With it, the browser treats the name as one isolated piece:</p>
+  <ul>
+    <li><bdi>Rahat-Abbas23</bdi> نے نیا ریپو بنایا۔</li>
+    <li>Score: <bdi>42</bdi> — posted by <bdi>Rahat Abbas</bdi></li>
+  </ul>
+  <p>Use <code>&lt;bdi&gt;</code> around user names, IDs and numbers whenever they sit inside text in another language or direction.</p>
+
+  <h2>4. bdo: override the direction (rare, use with care)</h2>
+  <p><bdo dir="ltr">This English line is forced left-to-right.</bdo></p>
+  <p><code>&lt;bdo&gt;</code> overrides the browser's direction rules completely. It is a last resort — for example, showing a code snippet or a brand name exactly as written. If you find yourself using it often, the <code>lang</code> and <code>dir</code> on the surrounding elements are probably wrong.</p>
+
+  <p>Rule of thumb: mark the language and direction on the element that owns the text, isolate foreign names with bdi, and leave bdo for the rare exception.</p>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 6: captions and transcripts for video and audio — the track element, subtitles, and why they matter.">
+  <title>Day 6 - Topic 3: Media Tracks and Captions</title>
+</head>
+<body>
+  <h1>Day 6: Captions, subtitles and transcripts</h1>
+  <p>Day 2 added audio and video. This file makes them usable for everyone: captions for people who cannot hear the sound, and a transcript for people who prefer to read.</p>
+
+  <h2>1. The track element</h2>
+  <video controls width="640" poster="https://picsum.photos/640/360">
+    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+    <track kind="subtitles" src="captions-en.vtt" srclang="en" label="English" default>
+    <track kind="subtitles" src="captions-ur.vtt" srclang="ur" label="Urdu">
+    Your browser does not support the video tag.
+  </video>
+  <p><code>&lt;track&gt;</code> sits inside <code>&lt;video&gt;</code>. <code>kind="subtitles"</code> is for translated or same-language text, <code>srclang</code> says which language, and <code>default</code> picks the track that turns on first. The video above uses the same free W3Schools sample as Day 2, so it plays as-is.</p>
+
+  <h2>2. What a .vtt file looks like</h2>
+  <p>A captions file is plain text with timings — save this as <code>captions-en.vtt</code> next to the page:</p>
+  <pre>WEBVTT
+
+00:00.000 --&gt; 00:04.000
+Hello, and welcome to this video.
+
+00:04.000 --&gt; 00:08.000
+Today we learn how captions work.</pre>
+  <p>Each block is a start time, an end time, and the words shown in between. No HTML, no JavaScript — just text and times.</p>
+
+  <h2>3. Always offer a transcript</h2>
+  <p>Captions help while watching. A transcript helps everyone else: search engines, screen readers, and anyone who wants to skim. Put it in a <code>&lt;details&gt;</code> (Day 4) so it does not take up space until asked for:</p>
+  <details>
+    <summary>Read the transcript</summary>
+    <p>[00:00] Hello, and welcome to this video. [00:04] Today we learn how captions work.</p>
+  </details>
+
+  <p>Rule of thumb: a video without captions is a video some of your visitors cannot use. Add the track, and add the transcript.</p>
+</body>
+</html>

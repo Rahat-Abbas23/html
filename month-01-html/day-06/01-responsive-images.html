@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 6: responsive images — srcset, sizes and the picture element, so the browser picks the right size.">
+  <title>Day 6 - Topic 1: Responsive Images</title>
+</head>
+<body>
+  <h1>Day 6: Responsive images</h1>
+  <p>Day 3 covered images and figures. This file adds the responsive part: one image, several sizes, and the browser picks the best one for the screen.</p>
+
+  <h2>1. srcset + sizes: same image, different widths</h2>
+  <p>The browser reads <code>sizes</code> to work out how wide the image will be on screen, then picks the smallest <code>srcset</code> file that still looks sharp.</p>
+  <img src="https://picsum.photos/800/500"
+       srcset="https://picsum.photos/400/250 400w, https://picsum.photos/800/500 800w, https://picsum.photos/1200/750 1200w"
+       sizes="(max-width: 600px) 400px, 800px"
+       alt="A sample landscape photo used to show responsive sizing"
+       width="800" height="500">
+  <p>On a small phone the 400w file loads (fast). On a wide desktop the 800w or 1200w file loads (sharp). The <code>src</code> is the fallback for old browsers.</p>
+
+  <h2>2. picture: art direction — a different crop per screen</h2>
+  <p>Use <code>&lt;picture&gt;</code> when the image itself should change, not just its size — for example a wide banner on desktop and a tall crop on a phone.</p>
+  <picture>
+    <source media="(max-width: 600px)" srcset="https://picsum.photos/400/600">
+    <source media="(min-width: 601px)" srcset="https://picsum.photos/1000/400">
+    <img src="https://picsum.photos/1000/400" alt="A sample photo that changes crop on small screens" width="1000" height="400">
+  </picture>
+  <p>Rule: <code>&lt;source&gt;</code> elements come first, the <code>&lt;img&gt;</code> last — it is the fallback and it carries the <code>alt</code> text.</p>
+
+  <h2>3. loading="lazy" and width/height</h2>
+  <p>Keep <code>width</code> and <code>height</code> on every image so the page does not jump while it loads, and add <code>loading="lazy"</code> to images below the fold so they load only when the user scrolls to them.</p>
+
+  <p>Rule of thumb: same picture, different sizes — <code>srcset</code>. Different picture per screen — <code>&lt;picture&gt;</code>.</p>
+</body>
+</html>

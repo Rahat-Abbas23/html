@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 8: navigation patterns — breadcrumbs, pagination, skip link, table of contents and aria-current.">
+  <title>Day 8 - Topic 1: Navigation Patterns</title>
+</head>
+<body id="top">
+  <a href="#main">Skip to main content</a>
+  <h1>Day 8: Navigation patterns</h1>
+  <p>Days 2 and 3 showed a simple <code>&lt;nav&gt;</code>. Real sites need more than one kind of navigation, and each kind has its own pattern. The rule from Day 7 still applies: use plain HTML first, and label each <code>&lt;nav&gt;</code> so people (and screen readers) can tell them apart.</p>
+
+  <h2 id="breadcrumbs">1. Breadcrumbs: where am I?</h2>
+  <p>A breadcrumb shows the path to this page. It is a <code>&lt;nav&gt;</code> with <code>aria-label="Breadcrumb"</code> and an ordered list, because the order matters:</p>
+  <nav aria-label="Breadcrumb">
+    <ol>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#learn">Learn HTML</a></li>
+      <li aria-current="page">Navigation patterns</li>
+    </ol>
+  </nav>
+  <p>The last item is <strong>not</strong> a link — you are already here. <code>aria-current="page"</code> says so to a screen reader.</p>
+
+  <h2 id="pagination">2. Pagination: moving through a list</h2>
+  <p>For a list split across pages, use another labelled <code>&lt;nav&gt;</code>. Mark the current page, and give the previous/next links real meaning:</p>
+  <nav aria-label="Pagination">
+    <a href="#page-1">Previous</a>
+    <a href="#page-1">1</a>
+    <a href="#page-2" aria-current="page">2</a>
+    <a href="#page-3">3</a>
+    <a href="#page-3">Next</a>
+  </nav>
+  <p>Here the current page is a link with <code>aria-current="page"</code> — some sites use plain text instead. Either way, never make the current page look like a link to itself.</p>
+
+  <h2>3. Table of contents and back to top</h2>
+  <p>A long page gets its own contents list, linking to <code>id</code>s on the same page (Day 3 showed fragment links):</p>
+  <nav aria-label="On this page">
+    <ul>
+      <li><a href="#breadcrumbs">Breadcrumbs</a></li>
+      <li><a href="#pagination">Pagination</a></li>
+      <li><a href="#top">Back to top</a></li>
+    </ul>
+  </nav>
+  <p>The "Skip to main content" link at the very top of this page is the same idea: it lets keyboard users jump past the navigation instead of tabbing through every link.</p>
+
+  <main id="main">
+    <h2>4. Marking the current page in the main nav</h2>
+    <nav aria-label="Main">
+      <a href="#home">Home</a> |
+      <a href="#learn" aria-current="page">Learn HTML</a> |
+      <a href="#about">About</a>
+    </nav>
+    <p><code>aria-current="page"</code> on the "Learn HTML" link tells everyone which section they are in — no CSS needed to understand it, and Month 2 CSS will be able to style it later.</p>
+  </main>
+</body>
+</html>

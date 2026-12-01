@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 7: ARIA roles and landmarks — role, aria-label, aria-describedby and live regions, used only where plain HTML is not enough.">
+  <title>Day 7 - Topic 2: ARIA Roles and Landmarks</title>
+</head>
+<body>
+  <h1>Day 7: ARIA roles and landmarks</h1>
+  <p>Day 3 introduced accessibility basics and one <code>aria-label</code>. This file goes deeper — but with one rule first: use plain HTML (<code>&lt;nav&gt;</code>, <code>&lt;button&gt;</code>, <code>&lt;label&gt;</code>) whenever it can say the same thing. ARIA fills gaps; it does not replace good HTML.</p>
+
+  <h2>1. Landmarks: the map of the page</h2>
+  <p>Semantic elements already are landmarks — <code>header</code> is banner, <code>nav</code> is navigation, <code>main</code> is main, <code>footer</code> is contentinfo. Add a <code>role</code> only when a plain <code>&lt;div&gt;</code> must act as a landmark:</p>
+  <div role="search">
+    <label for="site-search">Search this page:</label>
+    <input type="search" id="site-search" name="q">
+    <button type="button">Search</button>
+  </div>
+  <p>When a page has two <code>&lt;nav&gt;</code> elements, tell them apart with <code>aria-label</code>:</p>
+  <nav aria-label="Main">
+    <a href="#home">Home</a> | <a href="#about">About</a>
+  </nav>
+  <nav aria-label="Breadcrumb">
+    <a href="#home">Home</a> &gt; Day 7
+  </nav>
+
+  <h2>2. Naming and describing controls</h2>
+  <p>
+    <label for="nickname">Nickname:</label>
+    <input type="text" id="nickname" name="nickname" aria-describedby="nickname-help">
+  </p>
+  <p id="nickname-help">Shown on your profile page. Letters and numbers only.</p>
+  <p><code>aria-describedby</code> points at the hint, so a screen reader reads the label, then the hint. <code>aria-label</code> is for controls with no visible label at all — the Day 3 "X" close button is the classic case.</p>
+
+  <h2>3. State: expanded, hidden, and live updates</h2>
+  <p>
+    <button type="button" aria-expanded="false" aria-controls="more-info">Show more</button>
+  </p>
+  <div id="more-info" hidden>
+    <p><code>aria-expanded</code> tells a screen reader whether the section this button controls is open or closed. (JavaScript in Month 3 will flip it.)</p>
+  </div>
+  <p aria-live="polite">Form saved. Your changes are safe.</p>
+  <p><code>aria-live="polite"</code> means: announce this when it changes, but do not interrupt what the user is doing. Use <code>assertive</code> only for something urgent, like an error that blocks the next step.</p>
+
+  <p>Rule of thumb: no ARIA is better than bad ARIA. If you are unsure, check the plain HTML first — a real <code>&lt;button&gt;</code> already has a role, a name and a keyboard behaviour.</p>
+</body>
+</html>

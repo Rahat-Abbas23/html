@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 7 mini-project: an accessible, bilingual article page for Rahat Abbas — microdata, ARIA landmarks, internationalisation and link relations combined.">
+  <title>Rahat Abbas — Week 2: Learning in Two Languages</title>
+  <link rel="alternate" hreflang="ur" href="https://example.com/ur/week-2/">
+  <link rel="canonical" href="https://example.com/week-2/">
+</head>
+<body>
+  <a href="#article">Skip to article</a>
+
+  <header>
+    <h1>Rahat Abbas</h1>
+    <p>Full-stack web developer in training &middot; Danyore, Gilgit, Pakistan</p>
+    <nav aria-label="Main">
+      <a href="#article">Article</a> |
+      <a href="#week1">Week 1 review</a> |
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <article id="article" itemscope itemtype="https://schema.org/Article">
+      <h2><span itemprop="headline">Week 2: Learning in Two Languages</span></h2>
+      <p>By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Rahat Abbas</span></span> — <time itemprop="datePublished" datetime="2026-12-03">3 December 2026</time></p>
+
+      <p itemprop="description">Week 1 taught me the structure of HTML. Week 2 starts with the details that make a page understandable — to search engines, to screen readers, and to readers in Urdu as well as English.</p>
+
+      <p lang="ur" dir="rtl">پہلے ہفتے میں میں نے HTML کی بنیادی باتیں سیکھیں۔ دوسرے ہفتے میں میں یہ سیکھ رہا ہوں کہ صفحہ ہر کسی کے لیے سمجھنے کے قابل کیسے بنایا جائے۔</p>
+
+      <h3>What Day 7 adds</h3>
+      <ul>
+        <li>Microdata — the page says, in a structured way, who wrote it and when.</li>
+        <li>ARIA landmarks — a screen reader can jump straight to the article, the navigation or the search.</li>
+        <li>Internationalisation — Urdu text is marked <code>lang="ur" dir="rtl"</code>, and names are isolated with <code>&lt;bdi&gt;</code>.</li>
+        <li>Link relations — this page points at its Urdu version with <code>hreflang</code> and names its own canonical address.</li>
+      </ul>
+
+      <p>One reader left a note: <bdi>Rahat-Abbas23</bdi> — <span lang="ur" dir="rtl">بہت اچھا کام ہے، جاری رکھیں!</span></p>
+
+      <section id="week1" aria-label="Week 1 review">
+        <h3>Week 1 review</h3>
+        <dl>
+          <dt>Days 1–3</dt><dd>Structure, semantic layout, forms, tables, figures, accessibility basics</dd>
+          <dt>Days 4–6</dt><dd>Iframes, SVG, canvas, validation, SEO, responsive images, Week 1 capstone site</dd>
+          <dt>Day 7</dt><dd>Microdata, ARIA landmarks, base and link relations, internationalisation — this page</dd>
+        </dl>
+        <p aria-live="polite">Progress: Day 7 of 30 in Month 1.</p>
+        <p>Month 1 progress: <progress value="7" max="30">7 of 30 days</progress> Day 7 of 30 &mdash; Week 2 has begun.</p>
+      </section>
+    </article>
+
+    <section id="contact" aria-label="Contact">
+      <h2>Contact</h2>
+      <form action="#" method="post">
+        <p>
+          <label for="reader-name">Your name:</label><br>
+          <input type="text" id="reader-name" name="reader-name" aria-describedby="reader-name-help" minlength="2" required>
+        </p>
+        <p id="reader-name-help">Your name appears with your comment. It is isolated with bdi on display, so it reads correctly in Urdu text too.</p>
+        <p>
+          <label for="reader-message">Message:</label><br>
+          <textarea id="reader-message" name="reader-message" rows="3" required></textarea>
+        </p>
+        <p><button type="submit">Send</button></p>
+      </form>
+      <p>GitHub: <a href="https://github.com/Rahat-Abbas23" rel="author">Rahat-Abbas23</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Rahat Abbas &middot; Started <time datetime="2026-11-27">27 November 2026</time></p>
+  </footer>
+</body>
+</html>

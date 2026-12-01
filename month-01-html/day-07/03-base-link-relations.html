@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 7: the base element and link relations — base href and target, rel values, hreflang, preload and prefetch.">
+  <title>Day 7 - Topic 3: Base Element and Link Relations</title>
+  <base href="https://github.com/Rahat-Abbas23/">
+</head>
+<body>
+  <h1>Day 7: The base element and link relations</h1>
+  <p>Day 2 covered <code>&lt;head&gt;</code> and Day 3 covered navigation links. This file covers the two head elements that control how links behave across the whole page.</p>
+
+  <h2>1. base: one default for every relative link</h2>
+  <p>This page has <code>&lt;base href="https://github.com/Rahat-Abbas23/"&gt;</code> in its head, so a relative link like <code>html</code> below points at <code>https://github.com/Rahat-Abbas23/html</code> — not at a file next to this page.</p>
+  <p><a href="html">My html repo</a> — resolved against the base URL above.</p>
+  <p><a href="https://example.com">An absolute link</a> — unaffected by base, because it already has a full address.</p>
+  <p>Warning: base affects every relative link, image and form on the page, including anchor links like <code>#top</code>. Use it only on a page where that is really what you want, and keep it as the first element after the meta tags in head.</p>
+
+  <h2>2. rel: what the linked page is to this one</h2>
+  <ul>
+    <li><a href="https://github.com/Rahat-Abbas23" rel="author">Rahat Abbas on GitHub</a> — <code>rel="author"</code> says this link is about the author.</li>
+    <li><a href="https://example.com" rel="noopener">An external link</a> — <code>rel="noopener"</code> is the safe default with <code>target="_blank"</code>: the new page cannot reach back into this one.</li>
+    <li><a href="https://example.com" rel="nofollow">A link I do not endorse</a> — <code>rel="nofollow"</code> tells search engines not to pass ranking credit to it.</li>
+    <li><a href="https://example.com/previous" rel="prev">Previous day</a> and <a href="https://example.com/next" rel="next">Next day</a> — <code>rel="prev"</code> / <code>rel="next"</code> mark pages in a series.</li>
+  </ul>
+
+  <h2>3. link in head: languages, hints and performance</h2>
+  <p>These live in <code>&lt;head&gt;</code>, not in the body, so they are shown here as code, not as working links:</p>
+  <pre><code>&lt;link rel="alternate" hreflang="ur" href="https://example.com/ur/"&gt;
+&lt;link rel="canonical" href="https://example.com/day-07/"&gt;
+&lt;link rel="preload" href="style.css" as="style"&gt;
+&lt;link rel="dns-prefetch" href="https://picsum.photos"&gt;</code></pre>
+  <p><code>hreflang</code> points at the Urdu version of a page. <code>preload</code> fetches something the page will need very soon; <code>dns-prefetch</code> only looks up a domain early. Both are hints — the browser may ignore them, so never rely on them for correctness.</p>
+
+  <p>Rule of thumb: base sets the default once; rel explains each link; head links are hints and alternates, not content.</p>
+</body>
+</html>

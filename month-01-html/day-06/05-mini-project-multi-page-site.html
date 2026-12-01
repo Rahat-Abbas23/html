@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 6 mini-project: a complete small website homepage for Rahat Abbas — navigation, responsive image, progress, and contact form.">
+  <title>Rahat Abbas — Home</title>
+</head>
+<body>
+  <header>
+    <h1>Rahat Abbas</h1>
+    <p>Full-stack web developer in training &middot; Danyore, Gilgit, Pakistan</p>
+    <nav>
+      <a href="#home">Home</a> |
+      <a href="#about">About</a> |
+      <a href="#week1">Week 1 review</a> |
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home">
+      <h2>Welcome</h2>
+      <picture>
+        <source media="(max-width: 600px)" srcset="https://picsum.photos/400/600">
+        <source media="(min-width: 601px)" srcset="https://picsum.photos/1000/400">
+        <img src="https://picsum.photos/1000/400" alt="A sample banner photo for the homepage" width="1000" height="400" loading="lazy">
+      </picture>
+      <p>I work at SATA Technologies and I am learning full-stack web development on a 4-month plan: HTML, then CSS, JavaScript, and PHP with Laravel.</p>
+      <p>Month 1 progress: <progress value="6" max="30">6 of 30 days</progress> Day 6 of 30 &mdash; Week 1 complete.</p>
+    </section>
+
+    <section id="about">
+      <h2>About me</h2>
+      <p lang="ur" dir="rtl">میرا نام راحت عباس ہے۔ میں گلگت سے ہوں۔</p>
+      <p>GitHub: <a href="https://github.com/Rahat-Abbas23">Rahat-Abbas23</a></p>
+    </section>
+
+    <section id="week1">
+      <h2>Week 1 review — what I covered</h2>
+      <dl>
+        <dt>Day 1</dt><dd>Structure, headings, links, images, lists, tables, forms</dd>
+        <dt>Day 2</dt><dd>Semantic layout, text formatting, media, head and meta</dd>
+        <dt>Day 3</dt><dd>Advanced forms and tables, figures, navigation, accessibility</dd>
+        <dt>Day 4</dt><dd>Iframes, SVG, canvas, interactive elements, description lists</dd>
+        <dt>Day 5</dt><dd>Form validation, SEO head tags, global attributes, semantic text</dd>
+        <dt>Day 6</dt><dd>Responsive images, entities, captions, meter and progress &mdash; this page</dd>
+      </dl>
+      <details>
+        <summary>Week 1 self-check</summary>
+        <ul>
+          <li>Can I build a page with header, nav, main and footer?</li>
+          <li>Can I make a form with labels and validation?</li>
+          <li>Can I add an accessible image, video and table?</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <form action="#" method="post">
+        <p>
+          <label for="visitor-name">Your name:</label><br>
+          <input type="text" id="visitor-name" name="visitor-name" minlength="2" required>
+        </p>
+        <p>
+          <label for="visitor-topic">Topic:</label><br>
+          <input type="text" id="visitor-topic" name="visitor-topic" list="contact-topics">
+          <datalist id="contact-topics">
+            <option value="Web development"></option>
+            <option value="HTML help"></option>
+            <option value="Work at SATA Technologies"></option>
+          </datalist>
+        </p>
+        <p>
+          <label for="visitor-message">Message:</label><br>
+          <textarea id="visitor-message" name="visitor-message" rows="3" required></textarea>
+        </p>
+        <p><button type="submit">Send</button></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Rahat Abbas &middot; Started <time datetime="2026-11-27">27 November 2026</time></p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 8: HTML validation and debugging — a checklist of common mistakes and how to check a page properly.">
+  <title>Day 8 - Topic 4: HTML Validation and Debugging</title>
+</head>
+<body>
+  <h1>Day 8: HTML validation and debugging</h1>
+  <p>A page can <em>look</em> fine in the browser and still be broken HTML — browsers are forgiving, and they quietly fix mistakes for you. That forgiveness hides bugs. Validation is how you find them before your readers do.</p>
+
+  <h2>1. The checklist</h2>
+  <ul>
+    <li><strong>Doctype first:</strong> <code>&lt;!DOCTYPE html&gt;</code> must be the very first line, with nothing before it — not even a blank line.</li>
+    <li><strong>Charset early:</strong> <code>&lt;meta charset="UTF-8"&gt;</code> as the first thing in <code>&lt;head&gt;</code>, so Urdu text and symbols render correctly (Day 6).</li>
+    <li><strong>One h1:</strong> one main heading per page, then h2, then h3 — never skip a level, and never use a heading just to make text big.</li>
+    <li><strong>Every img has alt:</strong> a real description, or <code>alt=""</code> for a purely decorative image (Day 3).</li>
+    <li><strong>Every input has a label:</strong> a <code>&lt;label for="id"&gt;</code> that matches the input's <code>id</code> (Day 1).</li>
+    <li><strong>Unique ids:</strong> the same <code>id</code> twice on one page is invalid — links, labels and <code>aria-describedby</code> will all point at the wrong one.</li>
+    <li><strong>lang set:</strong> <code>&lt;html lang="en"&gt;</code>, and <code>lang="ur" dir="rtl"</code> on Urdu passages (Day 7).</li>
+  </ul>
+
+  <h2>2. Good and bad, side by side</h2>
+  <p>Bad — a link with no text, and an image with no alt:</p>
+  <pre><code>&lt;a href="/about"&gt;&lt;/a&gt;
+&lt;img src="photo.jpg"&gt;</code></pre>
+  <p>Good — the same two elements, fixed:</p>
+  <pre><code>&lt;a href="/about"&gt;About Rahat&lt;/a&gt;
+&lt;img src="photo.jpg" alt="Rahat Abbas at his desk in Gilgit"&gt;</code></pre>
+  <p>Bad — a button that is really a link, and a heading used for size:</p>
+  <pre><code>&lt;a href="#" onclick="..."&gt;Save&lt;/a&gt;
+&lt;h1&gt;Small print&lt;/h1&gt;</code></pre>
+  <p>Good — a real button, and small text in a paragraph:</p>
+  <pre><code>&lt;button type="submit"&gt;Save&lt;/button&gt;
+&lt;p&gt;&lt;small&gt;Small print&lt;/small&gt;&lt;/p&gt;</code></pre>
+
+  <h2>3. How to check a page</h2>
+  <ol>
+    <li>Open it in the browser and read it — then view the page source and check the top: doctype, charset, title.</li>
+    <li>Run it through the W3C Markup Validation Service at validator.w3.org — paste the page or upload the file, and fix the errors it lists, one at a time.</li>
+    <li>Tab through the page with only the keyboard: can you reach every link and button, and can you see where you are?</li>
+    <li>Turn images off (or read the page with a screen reader in mind): does the alt text still tell the story?</li>
+  </ol>
+  <p>Validation does not make a page good — but an invalid page is a page with a bug you have not found yet. Check Days 1–7 with the same list: they should all pass.</p>
+</body>
+</html>

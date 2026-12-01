@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 8: popover and inert — built-in pop-ups and switching off parts of a page, without JavaScript.">
+  <title>Day 8 - Topic 2: Popover and Inert</title>
+</head>
+<body>
+  <h1>Day 8: Popover and inert</h1>
+  <p>Day 4 showed <code>&lt;dialog&gt;</code> and <code>&lt;details&gt;</code> — HTML elements that open and close without JavaScript. Two newer HTML features work the same way: <code>popover</code> for small pop-ups, and <code>inert</code> for switching part of a page off.</p>
+
+  <h2>1. Popover: a pop-up with one attribute</h2>
+  <p>Any element can become a pop-up by adding <code>popover</code>, and any button can open it with <code>popovertarget</code>:</p>
+  <button type="button" popovertarget="glossary">What is a popover?</button>
+  <p id="glossary" popover>A popover is a small layer that floats above the page. Click the button again, or press Esc, and it closes.</p>
+  <p>Unlike <code>&lt;dialog&gt;</code>, a popover is light: it does not block the rest of the page, and it is meant for small things — a definition, a hint, a share menu — not a whole form.</p>
+
+  <h2>2. Popover in a menu</h2>
+  <button type="button" popovertarget="share-menu">Share this page</button>
+  <div id="share-menu" popover>
+    <ul>
+      <li><a href="#copy-link">Copy link</a></li>
+      <li><a href="#email">Share by email</a></li>
+      <li><a href="#print">Print</a></li>
+    </ul>
+  </div>
+  <p>The browser handles opening, closing, Esc, and putting the pop-up on top — no JavaScript, no z-index fight. That is the same lesson as <code>&lt;details&gt;</code> in Day 4: if the browser already does it, let it.</p>
+
+  <h2>3. Inert: switching a section off</h2>
+  <p><code>inert</code> makes a whole section unclickable and unreachable by keyboard, and hides it from screen readers — without deleting it from the page:</p>
+  <div inert>
+    <p>This section is inert: you cannot click its link or tab to it.</p>
+    <a href="#nowhere">A link you cannot reach</a>
+    <button type="button">A button you cannot press</button>
+  </div>
+  <p>Use it for content behind a pop-up or dialog, or for a form section that does not apply yet. Remove the attribute (JavaScript in Month 3) and the section works again.</p>
+  <p>Do not use <code>inert</code> to hide something forever — for that, remove it from the page, or use <code>hidden</code> from Day 5.</p>
+</body>
+</html>

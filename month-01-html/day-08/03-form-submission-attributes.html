@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 8: form submission attributes — formaction, formmethod, the form attribute, and readonly vs disabled.">
+  <title>Day 8 - Topic 3: Form Submission Attributes</title>
+</head>
+<body>
+  <h1>Day 8: Form submission attributes</h1>
+  <p>Days 3 and 5 covered form fields and validation. This file is about what happens when the form is <em>sent</em>: where it goes, how, and which button sends it where. All of it is plain HTML attributes — no JavaScript.</p>
+
+  <h2>1. One form, two destinations</h2>
+  <p>A submit button can override the form's own <code>action</code> and <code>method</code> with <code>formaction</code> and <code>formmethod</code>:</p>
+  <form action="/save-draft" method="post">
+    <p>
+      <label for="note-title">Title:</label>
+      <input type="text" id="note-title" name="title" required>
+    </p>
+    <p>
+      <button type="submit">Save draft</button>
+      <button type="submit" formaction="/publish" formmethod="post">Publish</button>
+    </p>
+  </form>
+  <p>"Save draft" goes to <code>/save-draft</code>. "Publish" goes to <code>/publish</code> — same fields, different destination. <code>formtarget="_blank"</code> and <code>formenctype</code> work the same way on a button.</p>
+
+  <h2>2. An input outside its form</h2>
+  <p>An input does not have to sit inside the <code>&lt;form&gt;</code>. The <code>form</code> attribute ties it to a form by <code>id</code>:</p>
+  <form id="search-form" action="/search" method="get">
+    <label for="q">Search:</label>
+    <input type="search" id="q" name="q">
+    <button type="submit">Search</button>
+  </form>
+  <p>
+    <label for="sort">Sort by:</label>
+    <select id="sort" name="sort" form="search-form">
+      <option value="newest">Newest first</option>
+      <option value="oldest">Oldest first</option>
+    </select>
+  </p>
+  <p>The select is outside the form, but it is still sent with it, because <code>form="search-form"</code> points at the form's <code>id</code>.</p>
+
+  <h2>3. Readonly is not disabled</h2>
+  <form action="/update" method="post">
+    <p>
+      <label for="username">Username (cannot change):</label>
+      <input type="text" id="username" name="username" value="rahat-abbas" readonly>
+    </p>
+    <p>
+      <label for="old-email">Old email (switched off):</label>
+      <input type="email" id="old-email" name="old-email" value="old@example.com" disabled>
+    </p>
+    <p>
+      <button type="submit">Update</button>
+    </p>
+  </form>
+  <p><code>readonly</code> means "you can see it and copy it, but not change it" — and its value <strong>is</strong> sent. <code>disabled</code> means "switched off" — greyed out, not focusable, and its value is <strong>not</strong> sent. Pick the one that matches what you mean.</p>
+
+  <h2>4. Grouping with fieldset and legend</h2>
+  <form action="/signup" method="post">
+    <fieldset>
+      <legend>Account</legend>
+      <p>
+        <label for="new-email">Email:</label>
+        <input type="email" id="new-email" name="email" required>
+      </p>
+    </fieldset>
+    <fieldset disabled>
+      <legend>Payment (coming soon)</legend>
+      <p>
+        <label for="card">Card number:</label>
+        <input type="text" id="card" name="card">
+      </p>
+    </fieldset>
+    <p><button type="submit">Sign up</button></p>
+  </form>
+  <p><code>disabled</code> on a whole <code>&lt;fieldset&gt;</code> switches off everything inside it at once — the Day 3 grouping element, used here as a switch.</p>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 6: HTML entities and special characters — how to show <, >, & and symbols, plus Urdu text in UTF-8.">
+  <title>Day 6 - Topic 2: HTML Entities</title>
+</head>
+<body>
+  <h1>Day 6: HTML entities &amp; special characters</h1>
+  <p>Some characters have a job in HTML, so you cannot type them directly. An <strong>entity</strong> is a code like <code>&amp;amp;</code> that tells the browser: show this character, do not treat it as code.</p>
+
+  <h2>1. The three you will use most</h2>
+  <ul>
+    <li><code>&amp;lt;</code> shows &lt; — a less-than sign</li>
+    <li><code>&amp;gt;</code> shows &gt; — a greater-than sign</li>
+    <li><code>&amp;amp;</code> shows &amp; — an ampersand</li>
+  </ul>
+  <p>Example: to show the code <code>&lt;p&gt;hello&lt;/p&gt;</code> on a page, you must write <code>&amp;lt;p&amp;gt;hello&amp;lt;/p&amp;gt;</code> in your file. If you write the real brackets, the browser treats them as a tag.</p>
+
+  <h2>2. Common symbols</h2>
+  <p>Copyright &copy; 2026 &middot; Trademark &trade; &middot; Registered &reg; &middot; Euro &euro; &middot; Rupee &#8377; &middot; Arrow &rarr; &middot; A non-breaking space keeps two words together, like Gilgit&nbsp;Baltistan.</p>
+  <p>Use the entity or the character itself — both work when the page is UTF-8. The entity is safer in old files; the real character is easier to read.</p>
+
+  <h2>3. Urdu and other languages</h2>
+  <p lang="ur" dir="rtl">میرا نام راحت عباس ہے۔ میں گلگت سے ہوں۔</p>
+  <p>That line is real Urdu text, not an image. It works because the page declares <code>&lt;meta charset="UTF-8"&gt;</code> (Day 2) and <code>dir="rtl"</code> (Day 5) for right-to-left text. Without UTF-8, non-English text turns into broken symbols.</p>
+
+  <p>Rule of thumb: in code examples, escape <code>&lt;</code>, <code>&gt;</code> and <code>&amp;</code>. In normal text, trust UTF-8 — and always declare it.</p>
+</body>
+</html>
