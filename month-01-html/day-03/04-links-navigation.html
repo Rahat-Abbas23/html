@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 3 - Topic 4: Links and Navigation</title>
+</head>
+<body>
+  <h1 id="top">Day 3: Links and navigation</h1>
+
+  <nav>
+    <a href="#about">About</a> |
+    <a href="#plan">Plan</a> |
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="about">
+    <h2 id="about">About</h2>
+    <p>Links can jump to a section on the same page using an id: <code>href="#about"</code>.</p>
+  </section>
+
+  <section id="plan">
+    <h2>Plan</h2>
+    <p>
+      <!-- target="_blank" opens a new tab; rel="noopener" keeps it safe -->
+      My GitHub: <a href="https://github.com/Rahat-Abbas23" target="_blank" rel="noopener">Rahat-Abbas23</a>
+    </p>
+    <p>
+      <!-- download suggests saving the file instead of opening it -->
+      <a href="01-forms-advanced.html" download>Download the forms example</a>
+    </p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p><a href="mailto:hello@example.com">Email me</a> or <a href="tel:+923000000000">call me</a>.</p>
+    <p><a href="#top">Back to top</a> — this works because the h1 above has <code>id="top"</code>.</p>
+  </section>
+</body>
+</html>

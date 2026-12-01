@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 4: interactive HTML elements — details/summary, dialog, template and data attributes.">
+  <title>Day 4 - Topic 4: Interactive HTML Elements</title>
+</head>
+<body>
+  <h1>Day 4: Interactive HTML elements</h1>
+  <p>Some HTML elements work without any JavaScript. These four add behaviour with plain tags.</p>
+
+  <h2>1. details and summary: a built-in fold-out</h2>
+  <details>
+    <summary>What is HTML?</summary>
+    <p>HTML is the language that gives a web page its structure — headings, paragraphs, links, images and forms.</p>
+  </details>
+  <details open>
+    <summary>This one starts open</summary>
+    <p>The <code>open</code> attribute makes a details block start expanded.</p>
+  </details>
+
+  <h2>2. dialog: a built-in pop-up</h2>
+  <p>Click the button — the dialog opens with no JavaScript of your own (the button uses the small <code>showModal()</code> call built into the browser).</p>
+  <button type="button" onclick="document.getElementById('note').showModal()">Open the note</button>
+  <dialog id="note">
+    <p>This is a dialog. Press Esc or the button to close it.</p>
+    <form method="dialog">
+      <button type="submit">Close</button>
+    </form>
+  </dialog>
+
+  <h2>3. template and data-* attributes</h2>
+  <p>A <code>template</code> holds HTML the browser does not show until JavaScript copies it in — useful in Month 3.</p>
+  <template id="card-template">
+    <p>Card content goes here.</p>
+  </template>
+  <p data-topic="html" data-day="4">This paragraph carries extra data in <code>data-topic</code> and <code>data-day</code>. Scripts can read it later, and it never shows on the page.</p>
+</body>
+</html>

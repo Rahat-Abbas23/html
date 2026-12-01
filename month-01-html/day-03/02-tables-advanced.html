@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 3 - Topic 2: Tables Advanced</title>
+</head>
+<body>
+  <h1>Day 3: Tables, advanced</h1>
+  <p>Day 1 had a simple table. This one adds a caption, header/body/footer sections, merged cells and scope.</p>
+
+  <table border="1">
+    <caption>My 4-month learning plan</caption>
+    <thead>
+      <tr>
+        <th scope="col">Month</th>
+        <th scope="col">Topic</th>
+        <th scope="col">Daily goal</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">1</th>
+        <td>HTML</td>
+        <td>5 topics</td>
+      </tr>
+      <tr>
+        <th scope="row">2</th>
+        <td>CSS</td>
+        <td>5 topics</td>
+      </tr>
+      <tr>
+        <!-- colspan merges two columns into one cell -->
+        <td colspan="2">Months 3-4: JavaScript, then PHP + Laravel</td>
+        <td>5 topics</td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <!-- rowspan would merge cells down; here the footer spans all 3 columns -->
+        <td colspan="3">End goal: build a complete website.</td>
+      </tr>
+    </tfoot>
+  </table>
+
+  <p><code>scope="col"</code> and <code>scope="row"</code> tell screen readers which cells a header describes.</p>
+</body>
+</html>

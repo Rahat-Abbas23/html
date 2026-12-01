@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 4: description lists and nested lists — dl/dt/dd and lists inside lists.">
+  <title>Day 4 - Topic 5: Description Lists and Nested Lists</title>
+</head>
+<body>
+  <h1>Day 4: Description lists and nested lists</h1>
+  <p>Day 1 covered plain ordered and unordered lists. This file adds the third list type and lists inside lists.</p>
+
+  <h2>1. Description list: terms and definitions</h2>
+  <dl>
+    <dt>HTML</dt>
+    <dd>The language that structures a web page.</dd>
+    <dt>CSS</dt>
+    <dd>The language that styles it — Month 2.</dd>
+    <dt>JavaScript</dt>
+    <dd>The language that makes it interactive — Month 3.</dd>
+  </dl>
+  <p>Use <code>dl</code> for name–value pairs: a glossary, a FAQ, or a product's details. Each <code>dt</code> is the term, each <code>dd</code> is its description.</p>
+
+  <h2>2. Nested lists: a list inside a list item</h2>
+  <ul>
+    <li>Month 1 — HTML
+      <ul>
+        <li>Day 1: structure, headings, links</li>
+        <li>Day 2: semantic layout, media</li>
+        <li>Day 3: forms, tables, accessibility</li>
+        <li>Day 4: embedding, graphics, lists</li>
+      </ul>
+    </li>
+    <li>Month 2 — CSS</li>
+    <li>Month 3 — JavaScript</li>
+    <li>Month 4 — PHP and Laravel</li>
+  </ul>
+
+  <h2>3. Which list, when?</h2>
+  <ol>
+    <li>Order matters (steps, rankings) — use <code>ol</code>.</li>
+    <li>Order does not matter (features, menu items) — use <code>ul</code>.</li>
+    <li>Terms with definitions — use <code>dl</code>.</li>
+  </ol>
+
+  <p>Rule of thumb: the inner list always goes inside the <code>li</code>, never directly inside the outer <code>ul</code>.</p>
+</body>
+</html>

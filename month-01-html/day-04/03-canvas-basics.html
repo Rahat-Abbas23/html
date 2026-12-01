@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 4: canvas basics — the drawing surface, fallback text and a first tiny script.">
+  <title>Day 4 - Topic 3: Canvas Basics</title>
+</head>
+<body>
+  <h1>Day 4: Canvas basics</h1>
+  <p>Canvas is a blank drawing surface. Unlike SVG, you do not write shapes as tags — a small script draws them. The full scripting comes in Month 3 (JavaScript); this file shows what the element itself looks like.</p>
+
+  <h2>1. The canvas element</h2>
+  <canvas id="myCanvas" width="300" height="150">
+    Your browser does not support canvas. This text is the fallback — it shows only when canvas cannot draw.
+  </canvas>
+  <p>Always set <code>width</code> and <code>height</code> on the tag. Sizing it only with CSS stretches the drawing.</p>
+
+  <h2>2. A first drawing (a preview of JavaScript)</h2>
+  <script>
+    const canvas = document.getElementById("myCanvas");
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "steelblue";
+    ctx.fillRect(20, 20, 120, 80);
+    ctx.fillStyle = "gold";
+    ctx.beginPath();
+    ctx.arc(220, 70, 40, 0, Math.PI * 2);
+    ctx.fill();
+  </script>
+
+  <p>Rule of thumb: SVG for shapes you want to style and read as HTML; canvas for drawings, charts and games that change a lot.</p>
+</body>
+</html>

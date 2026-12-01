@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 3 - Topic 3: Images and Figures</title>
+</head>
+<body>
+  <h1>Day 3: Images and figures</h1>
+  <p>Day 1 used a plain <code>img</code>. This file adds captions and responsive images.</p>
+
+  <figure>
+    <!-- alt text describes the image for screen readers and when it fails to load -->
+    <img src="../../bgcimage.jpg" alt="Background image from my html repo" width="400">
+    <figcaption>Figure 1: an image with a caption, using figure and figcaption.</figcaption>
+  </figure>
+
+  <h2>Responsive image with picture</h2>
+  <p>The browser picks the first source that fits, and falls back to the img.</p>
+  <picture>
+    <source media="(min-width: 600px)" srcset="../../bgcimage.jpg">
+    <img src="../../bgcimage.jpg" alt="Same image, chosen by screen size" width="300">
+  </picture>
+
+  <h2>srcset: same image, different sizes</h2>
+  <img src="../../bgcimage.jpg" srcset="../../bgcimage.jpg 400w, ../../bgcimage.jpg 800w" sizes="(max-width: 600px) 400px, 800px" alt="Image with srcset sizes" width="400">
+
+  <p>Rule of thumb: every meaningful image needs alt text; decorative images get an empty alt (<code>alt=""</code>).</p>
+</body>
+</html>

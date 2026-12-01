@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 4: iframes and embedding — sandbox, lazy loading, srcdoc and embedded video.">
+  <title>Day 4 - Topic 1: Iframes and Embedding</title>
+</head>
+<body>
+  <h1>Day 4: Iframes and embedding</h1>
+  <p>Day 2 showed one iframe briefly. This file goes deeper: an iframe puts another page inside yours, so use it only when you need outside content — a map, a video, or another of your own pages.</p>
+
+  <h2>1. Embed one of your own pages</h2>
+  <iframe src="../day-02/01-semantic-layout.html" width="480" height="200" title="My Day 2 semantic layout page"></iframe>
+  <p>Always add a <code>title</code> — screen readers announce it, and it is the only name the frame gets.</p>
+
+  <h2>2. sandbox: limit what the embedded page can do</h2>
+  <iframe srcdoc="&lt;p&gt;Hello from inside an iframe!&lt;/p&gt;" sandbox title="Sandboxed inline page"></iframe>
+  <p><code>srcdoc</code> writes the embedded page right here in the HTML. <code>sandbox</code> blocks scripts and forms inside it unless you allow them, for example <code>sandbox="allow-scripts"</code>.</p>
+
+  <h2>3. Lazy loading and video embeds</h2>
+  <p><code>loading="lazy"</code> waits until the frame is near the screen, so the page loads faster.</p>
+  <!-- Real video: freeCodeCamp "Learn HTML – Beginner's Course" (Dave Gray) — swap the id for any other embeddable YouTube video -->
+  <iframe width="480" height="270" src="https://www.youtube.com/embed/kUMe1FH4CHE" title="YouTube video player" loading="lazy" allowfullscreen></iframe>
+  <p>Example video: freeCodeCamp's <a href="https://www.youtube.com/watch?v=kUMe1FH4CHE">Learn HTML – Beginner's Course</a>.</p>
+
+  <p>Rule of thumb: if the content is yours, link to it instead of framing it. If it is someone else's, check they allow embedding.</p>
+</body>
+</html>

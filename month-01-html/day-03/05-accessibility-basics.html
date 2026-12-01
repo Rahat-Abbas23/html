@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 3: accessibility basics — lang, alt text, heading order and aria labels.">
+  <title>Day 3 - Topic 5: Accessibility Basics</title>
+</head>
+<body>
+  <!-- Skip link: keyboard users jump straight to the content -->
+  <a href="#main">Skip to main content</a>
+
+  <header>
+    <h1>Day 3: Accessibility basics</h1>
+    <p>Accessible pages work for everyone, including screen-reader and keyboard users — and search engines rank them better.</p>
+  </header>
+
+  <main id="main">
+    <h2>1. One h1, then h2, then h3 — in order</h2>
+    <p>Never skip from h1 to h3, and never use a heading just to make text big. Headings are the page outline.</p>
+
+    <h2>2. Describe images and controls</h2>
+    <img src="../../bgcimage.jpg" alt="Background image from my html repo" width="200">
+    <p>
+      <!-- aria-label names a control when there is no visible text label -->
+      <button type="button" aria-label="Close this note">X</button>
+      The button above only shows "X", so aria-label tells a screen reader what it does.
+    </p>
+
+    <h2>3. Labels, lang and titles</h2>
+    <ul>
+      <li><code>lang="en"</code> on html tells screen readers how to pronounce the page.</li>
+      <li>Every form input needs a <code>label</code> (see Day 3, topic 1).</li>
+      <li>Give links meaningful text — "read the plan", not "click here".</li>
+    </ul>
+
+    <h3>Quick check before you publish</h3>
+    <p>Can you use the whole page with only the keyboard (Tab key)? Does every image have alt text? Is there exactly one h1?</p>
+  </main>
+
+  <footer>
+    <p>Built by Rahat Abbas — Day 3 of the web-dev-learning journey.</p>
+  </footer>
+</body>
+</html>

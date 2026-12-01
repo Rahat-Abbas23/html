@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 3 - Topic 1: Forms Advanced</title>
+</head>
+<body>
+  <h1>Day 3: Forms, advanced</h1>
+  <p>Day 1 covered a basic form. This file adds input types, labels and built-in validation.</p>
+
+  <form action="#" method="post">
+    <fieldset>
+      <legend>Your details</legend>
+
+      <!-- label + for/id connects the text to the input (click the label to focus it) -->
+      <label for="name">Full name:</label>
+      <input type="text" id="name" name="name" placeholder="Rahat Abbas" required>
+      <br><br>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required>
+      <br><br>
+
+      <label for="dob">Date of birth:</label>
+      <input type="date" id="dob" name="dob">
+      <br><br>
+
+      <label for="level">Experience (0-10):</label>
+      <input type="number" id="level" name="level" min="0" max="10" value="1">
+    </fieldset>
+
+    <fieldset>
+      <legend>Preferences</legend>
+      <p>Favourite month to learn in?</p>
+      <!-- radio: one choice only, same name groups them -->
+      <input type="radio" id="m1" name="month" value="html" checked>
+      <label for="m1">Month 1: HTML</label>
+      <input type="radio" id="m2" name="month" value="css">
+      <label for="m2">Month 2: CSS</label>
+      <br><br>
+
+      <!-- checkbox: zero or more choices -->
+      <input type="checkbox" id="news" name="news" checked>
+      <label for="news">Send me practice exercises</label>
+    </fieldset>
+
+    <br>
+    <button type="submit">Save</button>
+    <button type="reset">Clear</button>
+  </form>
+
+  <p>Try it: leave the name empty and submit — the browser blocks it because of <code>required</code>.</p>
+</body>
+</html>

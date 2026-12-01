@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Day 2 - Topic 4: Audio, Video and Embeds</title>
+</head>
+<body>
+  <h1>Media in HTML</h1>
+
+  <h2>Audio</h2>
+  <p>The <code>controls</code> attribute gives the listener play and pause buttons.</p>
+  <!-- Free tutorial sample from W3Schools, so this example plays as-is -->
+  <audio controls>
+    <source src="https://www.w3schools.com/html/horse.ogg" type="audio/ogg">
+    <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <h2>Video</h2>
+  <!-- Free sample video (Big Buck Bunny) from W3Schools, so this example plays as-is -->
+  <video width="480" controls poster="https://github.githubassets.com/images/modules/logos_page/GitHub-Mark.png">
+    <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+    <source src="https://www.w3schools.com/html/mov_bbb.ogg" type="video/ogg">
+    Your browser does not support the video element.
+  </video>
+
+  <h2>Embedded page</h2>
+  <p>An <code>iframe</code> shows another page inside this one:</p>
+  <iframe src="01-semantic-layout.html" width="480" height="200" title="My semantic layout example"></iframe>
+
+  <p>Tip: always add a <code>title</code> to an iframe and <code>alt</code> text to images, so everyone can use the page.</p>
+</body>
+</html>
