@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 5: built-in form validation — pattern, minlength, min/max, autocomplete and inputmode.">
+  <title>Day 5 - Topic 1: Form Validation</title>
+</head>
+<body>
+  <h1>Day 5: Form validation</h1>
+  <p>Day 3 covered form structure. This file adds the browser's built-in checks, so bad input is stopped before it is ever sent.</p>
+
+  <h2>1. Length and range checks</h2>
+  <form action="#" method="post">
+    <p>
+      <label for="username">Username (3 to 12 letters):</label><br>
+      <input type="text" id="username" name="username" minlength="3" maxlength="12" required>
+    </p>
+    <p>
+      <label for="age">Age (13 to 99):</label><br>
+      <input type="number" id="age" name="age" min="13" max="99" required>
+    </p>
+
+    <h2>2. Pattern: a shape the value must match</h2>
+    <p>
+      <label for="postcode">Gilgit postcode (5 digits):</label><br>
+      <input type="text" id="postcode" name="postcode" pattern="[0-9]{5}" title="Enter exactly 5 digits" placeholder="15100" required>
+    </p>
+    <p>Try it: type letters in the postcode field and submit — the browser blocks it, because of <code>pattern</code>. The <code>title</code> is the hint the browser shows.</p>
+
+    <h2>3. Helpful keyboards and autofill</h2>
+    <p>
+      <label for="phone">Phone:</label><br>
+      <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel">
+    </p>
+    <p><code>inputmode="tel"</code> shows a number keypad on a phone. <code>autocomplete="tel"</code> lets the browser fill it in for you.</p>
+
+    <h2>4. Turning validation off (rarely)</h2>
+    <p><code>novalidate</code> on the form switches the browser checks off — use it only when your own JavaScript (Month 3) will do the checking instead.</p>
+
+    <p><button type="submit">Check my answers</button></p>
+  </form>
+
+  <p>Rule of thumb: a <code>label</code> tells the user what to type; <code>required</code>, <code>pattern</code>, <code>minlength</code> and <code>min</code>/<code>max</code> check it. A <code>placeholder</code> is only an example — never a replacement for the label.</p>
+</body>
+</html>

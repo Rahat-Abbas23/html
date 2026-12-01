@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 5: global attributes — title, tabindex, hidden, contenteditable, spellcheck, draggable, dir and translate.">
+  <title>Day 5 - Topic 3: Global Attributes</title>
+</head>
+<body>
+  <h1>Day 5: Global attributes</h1>
+  <p>Global attributes work on almost any element. Day 2 covered <code>class</code> and <code>id</code>; these are the other useful ones.</p>
+
+  <h2>1. title: a hover hint</h2>
+  <p title="HTML = HyperText Markup Language">Hover over this line</p>
+  <p><code>title</code> shows a small tooltip. Use it for a short extra hint, never for information the reader must have.</p>
+
+  <h2>2. tabindex: keyboard order</h2>
+  <p><a href="#notes" tabindex="1">Skip to the notes</a> — <code>tabindex="0"</code> adds an element to the normal Tab order; <code>tabindex="-1"</code> removes it but still lets JavaScript focus it later.</p>
+
+  <h2>3. hidden: hide without deleting</h2>
+  <p hidden>This paragraph is hidden for now.</p>
+  <p><code>hidden</code> hides an element completely. Remove the attribute and it comes back — handy for a note that is shown later.</p>
+
+  <h2>4. contenteditable and spellcheck</h2>
+  <p contenteditable="true" spellcheck="true">Click this line and type — it is editable in the browser.</p>
+  <p><code>contenteditable</code> makes text editable on the page itself. <code>spellcheck</code> turns the browser's spell checker on or off for that text.</p>
+
+  <h2>5. dir and translate: language direction</h2>
+  <p lang="ur" dir="rtl">میں ویب ڈویلپمنٹ سیکھ رہا ہوں۔</p>
+  <p><code>dir="rtl"</code> is for right-to-left text such as Urdu. <code>translate="no"</code> tells automatic translators to leave a brand name or code word alone: <span translate="no">Rahat-Abbas23</span>.</p>
+
+  <h2 id="notes">Notes</h2>
+  <p>Rule of thumb: reach for a global attribute before adding JavaScript or CSS for the same job — <code>hidden</code>, <code>title</code> and <code>tabindex</code> are built in.</p>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 5 mini-project: a complete personal profile page built from everything in Days 1–4.">
+  <title>Rahat Abbas — Profile</title>
+</head>
+<body>
+  <header>
+    <h1>Rahat Abbas</h1>
+    <p>Full-stack web developer in training — Danyore, Gilgit, Pakistan</p>
+    <nav>
+      <a href="#about">About</a> |
+      <a href="#plan">My plan</a> |
+      <a href="#skills">Skills</a> |
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>About me</h2>
+      <p>I work at SATA Technologies and I am learning full-stack web development on a 4-month plan.</p>
+      <svg width="120" height="120" viewBox="0 0 100 100" role="img" aria-label="A gold star">
+        <polygon points="50,5 61,40 98,40 68,62 79,97 50,75 21,97 32,62 2,40 39,40" fill="gold"></polygon>
+      </svg>
+    </section>
+
+    <section id="plan">
+      <h2>My 4-month plan</h2>
+      <dl>
+        <dt>Month 1</dt><dd>HTML</dd>
+        <dt>Month 2</dt><dd>CSS</dd>
+        <dt>Month 3</dt><dd>JavaScript</dd>
+        <dt>Month 4</dt><dd>PHP and Laravel, plus a website</dd>
+      </dl>
+    </section>
+
+    <section id="skills">
+      <h2>What I have covered so far</h2>
+      <ul>
+        <li>Structure, headings, links and images</li>
+        <li>Semantic layout and text formatting</li>
+        <li>Forms, tables and accessibility</li>
+        <li>Iframes, SVG, canvas and description lists</li>
+      </ul>
+      <table>
+        <caption>Progress — Month 1, HTML</caption>
+        <thead><tr><th>Day</th><th>Topics</th></tr></thead>
+        <tbody>
+          <tr><td>Day 1</td><td>5</td></tr>
+          <tr><td>Day 2</td><td>5</td></tr>
+          <tr><td>Day 3</td><td>5</td></tr>
+          <tr><td>Day 4</td><td>5</td></tr>
+          <tr><td>Day 5</td><td>5 — this page</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <details>
+        <summary>How to reach me</summary>
+        <p>GitHub: <a href="https://github.com/Rahat-Abbas23">Rahat-Abbas23</a></p>
+      </details>
+      <form action="#" method="post">
+        <p>
+          <label for="visitor-name">Your name:</label><br>
+          <input type="text" id="visitor-name" name="visitor-name" minlength="2" required>
+        </p>
+        <p>
+          <label for="visitor-message">Message:</label><br>
+          <textarea id="visitor-message" name="visitor-message" rows="3" required></textarea>
+        </p>
+        <p><button type="submit">Send</button></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Started <time datetime="2026-11-27">27 November 2026</time> — Month 1, HTML.</p>
+  </footer>
+</body>
+</html>

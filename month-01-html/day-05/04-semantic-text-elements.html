@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 5: semantic text elements — time, address, abbr, dfn, cite, q and data.">
+  <title>Day 5 - Topic 4: Semantic Text Elements</title>
+</head>
+<body>
+  <h1>Day 5: Semantic text elements</h1>
+  <p>Day 2 covered bold and italic text. These elements say what the text <em>means</em>, not just how it looks.</p>
+
+  <h2>1. time: a date a machine can read</h2>
+  <p>My plan started on <time datetime="2026-11-27">27 November 2026</time>.</p>
+  <p>The words are for people; <code>datetime="2026-11-27"</code> is the same date in a format a calendar or search engine understands.</p>
+
+  <h2>2. address: contact details</h2>
+  <address>
+    Rahat Abbas<br>
+    Danyore, Gilgit, Pakistan<br>
+    Works at SATA Technologies
+  </address>
+  <p><code>address</code> is for the contact details of the page or article's author — not for every postal address on a page.</p>
+
+  <h2>3. abbr and dfn: short forms and definitions</h2>
+  <p>I am learning <abbr title="HyperText Markup Language">HTML</abbr> first, then <abbr title="Cascading Style Sheets">CSS</abbr>.</p>
+  <p><dfn>Semantic HTML</dfn> means choosing tags for their meaning, not their appearance.</p>
+
+  <h2>4. cite and q: quoting a source</h2>
+  <p>As <cite>MDN Web Docs</cite> puts it: <q>HTML is the standard markup language for documents designed to be displayed in a web browser.</q></p>
+  <p><code>q</code> adds the quotation marks for a short quote; <code>cite</code> names the source. A long quote uses <code>blockquote</code> instead (Day 2).</p>
+
+  <h2>5. data: a machine-readable value</h2>
+  <p>Current day of the plan: <data value="5">Day 5</data> of Month 1.</p>
+
+  <p>Rule of thumb: if a reader, a screen reader or a search engine should understand what a piece of text <em>is</em>, there is probably a tag for it — use that tag instead of a plain span.</p>
+</body>
+</html>
