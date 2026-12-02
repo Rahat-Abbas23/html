@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 12 capstone: a school library page combining a colgroup catalogue table, a reversed top readers list, a video tour, and void elements used correctly.">
+  <title>Day 12, Capstone: School Library Page</title>
+</head>
+<body>
+  <header>
+    <h1>Ms Bloomrise Library</h1>
+    <p>Ms Bloomrise Girls School and College<br>
+    Danyore, Gilgit</p>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="catalogue.html">Catalogue</a>
+      <a href="readers.html">Top Readers</a>
+      <a href="tour.html">Video Tour</a>
+    </nav>
+  </header>
+
+  <main>
+    <section>
+      <h2>Search the catalogue</h2>
+      <form action="search.html" method="get">
+        <label for="q">Book title or author:</label>
+        <input type="search" id="q" name="q" placeholder="Search books">
+        <button type="submit">Search</button>
+      </form>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>New arrivals</h2>
+      <p>The table below groups the books by shelf. Each cell points at its headings, so a screen reader can announce the shelf, the title and the copies together.</p>
+      <table>
+        <caption>New arrivals, December 2026</caption>
+        <colgroup>
+          <col span="1">
+          <col span="1">
+          <col span="2">
+        </colgroup>
+        <thead>
+          <tr>
+            <th id="shelf" scope="col">Shelf</th>
+            <th id="title" scope="col">Title</th>
+            <th id="author" scope="col">Author</th>
+            <th id="copies" scope="col">Copies</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th id="story" scope="row">Stories</th>
+            <td headers="story title">The Secret Garden</td>
+            <td headers="story author">Frances Hodgson Burnett</td>
+            <td headers="story copies">6</td>
+          </tr>
+          <tr>
+            <th id="science" scope="row">Science</th>
+            <td headers="science title">A Brief History of Time</td>
+            <td headers="science author">Stephen Hawking</td>
+            <td headers="science copies">4</td>
+          </tr>
+          <tr>
+            <th id="poetry" scope="row">Poetry</th>
+            <td headers="poetry title">The Golden Gate</td>
+            <td headers="poetry author">Vikram Seth</td>
+            <td headers="poetry copies">3</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>Top readers this month</h2>
+      <p>The countdown runs from 5 down to 1, with the top reader at the end of the list:</p>
+      <ol reversed>
+        <li>Zainab Tariq, 14 books</li>
+        <li>Usman Ali, 12 books</li>
+        <li>Ayesha Siddiqui, 11 books</li>
+        <li>Bilal Hussain, 9 books</li>
+        <li>Omar Farooq, 8 books</li>
+      </ol>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2>Video tour</h2>
+      <p>The tour video loads only its metadata until you press play, and the download button is hidden:</p>
+      <video controls controlslist="nodownload" disablepictureinpicture preload="metadata" poster="library-tour.jpg" width="480" height="270">
+        <source src="library-tour.mp4" type="video/mp4">
+        <track kind="captions" src="library-tour-captions.vtt" srclang="en" label="English" default>
+        Your browser does not support video. Ask the librarian for the tour instead.
+      </video>
+      <p>Opening hours: Monday to Friday, 8 in the morning to 3 in the afternoon.</p>
+      <img src="reading-corner.jpg" alt="The library reading corner" width="480" height="320" decoding="async" fetchpriority="low" loading="lazy">
+    </section>
+  </main>
+
+  <footer>
+    <p>Ms Bloomrise Library, Danyore, Gilgit. Borrow up to 3 books for 2 weeks.</p>
+  </footer>
+</body>
+</html>

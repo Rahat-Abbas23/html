@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 12: void elements that never close, optional end tags, raw text elements, and how the browser fixes sloppy HTML.">
+  <title>Day 12, Topic 1: Void Elements and How HTML Parses</title>
+</head>
+<body>
+  <h1>Day 12: Void elements and how HTML parses</h1>
+  <p>Every page so far used tags that open and close, like <code>&lt;p&gt;</code> and <code>&lt;/p&gt;</code>. Three groups of tags break that pattern: void elements that never close, elements whose end tag you may leave out, and raw text elements whose insides are never read as tags. Knowing them explains why a page still works when the markup is not perfect.</p>
+
+  <h2>1. Void elements: tags that never close</h2>
+  <p>A void element cannot hold anything, so it has no end tag. The full list is <code>area</code>, <code>base</code>, <code>br</code>, <code>col</code>, <code>embed</code>, <code>hr</code>, <code>img</code>, <code>input</code>, <code>link</code>, <code>meta</code>, <code>source</code>, <code>track</code> and <code>wbr</code>. You have already used most of them:</p>
+  <p>Ms Bloomrise Girls School and College<br>
+  Danyore, Gilgit</p>
+  <hr>
+  <p>Search the library: <input type="search" name="q" placeholder="Book title"></p>
+  <p>The line break, the rule and the search box above are all void elements. Writing <code>&lt;/br&gt;</code> or <code>&lt;/img&gt;</code> is a mistake, the browser ignores the extra end tag.</p>
+
+  <h2>2. Optional end tags: tags you may leave out</h2>
+  <p>Some elements have end tags you may leave out, because the next tag makes the end clear. A list item ends when the next item starts, a paragraph ends when a heading starts, and a table cell ends when the next cell starts:</p>
+  <ul>
+    <li>English
+    <li>Mathematics
+    <li>Science
+  </ul>
+  <p>The list above is valid HTML and renders exactly like a list with closing tags. The page still works, but always write the closing tags yourself. Code that is easy to read is easy to fix, and a missing end tag in a long page is hard to spot.</p>
+
+  <h2>3. Raw text elements: insides read as plain text</h2>
+  <p>Inside <code>script</code>, <code>style</code>, <code>textarea</code> and <code>title</code>, the browser reads the text as it is and does not treat it as tags. A textarea can show markup without running it:</p>
+  <label for="sample">Sample markup:</label>
+  <textarea id="sample" rows="3" cols="40">&lt;p&gt;This is a paragraph.&lt;/p&gt;</textarea>
+  <p>The textarea above shows the paragraph tags as text. The same rule is why a page title can hold an ampersand and a script can hold a less than sign without breaking the page.</p>
+
+  <h2>4. How the browser fixes mistakes</h2>
+  <p>When the browser finds a mistake it does not stop. It repairs the page as it reads it. An unclosed paragraph is closed when the next block starts, a stray table cell is moved inside a table, and a closing tag with no opening tag is dropped:</p>
+  <p>This paragraph has no end tag.
+  <p>This second paragraph is still a separate paragraph, because the browser closed the first one when this one began.</p>
+  <p>That repair is a safety net, not a feature to use. A page that relies on the browser to fix it will break in a different browser or a different tool, and it is harder to debug.</p>
+
+  <p>Rule of thumb: close what can close, never close a void element, and never rely on the browser to fix your markup. Browsers forgive sloppy HTML, readers and tools do not.</p>
+</body>
+</html>

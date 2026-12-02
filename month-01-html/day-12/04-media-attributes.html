@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 12: video and audio attributes in depth, preload, poster, playsinline, controlslist, disablepictureinpicture, crossorigin, and image decoding and fetchpriority.">
+  <title>Day 12, Topic 4: Media Attributes in Depth</title>
+</head>
+<body>
+  <h1>Day 12: Media attributes in depth</h1>
+  <p>Day 2 played audio and video with controls, and Day 6 made images responsive. These attributes fine tune how media loads and behaves, so the page is fast and the reader stays in control.</p>
+
+  <h2>1. preload and poster: what loads first</h2>
+  <p>Preload tells the browser how much of a video to fetch before the reader presses play. The values are none, metadata and auto. Poster shows a still image while the video waits:</p>
+  <video controls preload="metadata" poster="library-tour.jpg" width="480" height="270">
+    <source src="library-tour.mp4" type="video/mp4">
+    <track kind="captions" src="library-tour-captions.vtt" srclang="en" label="English" default>
+    Your browser does not support video. You can download the library tour instead.
+  </video>
+  <p>Metadata fetches only the length and size, so the page stays light. Auto fetches the whole video, which is right only when the video is the main point of the page. The poster gives the reader something to look at in the meantime.</p>
+
+  <h2>2. playsinline, muted and loop: video on phones</h2>
+  <p>On a phone a video normally jumps to full screen when it plays. Playsinline keeps it inside the page, which is what a school tour video needs. Autoplay is only allowed when the video is muted, so a silent looping clip is the one case where autoplay works:</p>
+  <video controls muted loop playsinline preload="metadata" poster="reading-corner.jpg" width="480" height="270">
+    <source src="reading-corner.mp4" type="video/mp4">
+    Your browser does not support video.
+  </video>
+  <p>Muted plus loop plus playsinline makes a quiet moving picture on the page instead of a video that takes over the phone. Keep the sound off unless the reader asks for it.</p>
+
+  <h2>3. controlslist and disablepictureinpicture: what the reader can do</h2>
+  <p>Controlslist removes buttons from the player controls. The values are nodownload, nofullscreen and noremoteplayback. Disablepictureinpicture stops the video floating over other apps:</p>
+  <video controls controlslist="nodownload" disablepictureinpicture preload="metadata" poster="book-fair.jpg" width="480" height="270">
+    <source src="book-fair.mp4" type="video/mp4">
+    Your browser does not support video.
+  </video>
+  <p>Nodownload hides the download button, which fits a video the school owns and shares only on its own site. Removing a button never stops a determined reader from saving a video, it only keeps the player tidy.</p>
+
+  <h2>4. crossorigin, decoding and fetchpriority: loading the right way</h2>
+  <p>Crossorigin tells the browser how to fetch media from another site, so captions and canvas can use it. On images, decoding chooses when the browser turns the file into pixels, and fetchpriority tells it which image matters most:</p>
+  <img src="school-library.jpg" alt="The school library reading room" width="960" height="640" decoding="async" fetchpriority="high">
+  <img src="book-shelf.jpg" alt="A shelf of story books" width="480" height="320" decoding="async" fetchpriority="low" loading="lazy">
+  <p>The first image is the hero of the page, so it gets high priority. The second image sits below the fold, so it loads lazily with low priority and decodes only when it is needed. Async decoding keeps the page responsive while images arrive.</p>
+
+  <p>Rule of thumb: tell the browser what matters most. Poster and preload for the first thing the reader sees, lazy and low priority for the rest.</p>
+</body>
+</html>

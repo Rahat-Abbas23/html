@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 12: colgroup and col for whole table columns, and the headers attribute that links every cell to its headings for screen readers.">
+  <title>Day 12, Topic 2: Tables in Depth, Colgroup and Headers</title>
+</head>
+<body>
+  <h1>Day 12: Tables in depth, colgroup and headers</h1>
+  <p>Day 3 built tables with thead, tbody, tfoot and scope. Two more table tools make a big table easier to read and easier to use: colgroup sets a whole column at once, and headers links every cell to the headings it belongs to.</p>
+
+  <h2>1. colgroup and col: one setting for a whole column</h2>
+  <p>A colgroup sits right after the table start tag and holds col elements, one per column. A col can span more than one column with the span attribute. This results table gives the name column a wide setting and the two marks columns one shared setting:</p>
+  <table>
+    <caption>Class 8 A, Mid Term Results</caption>
+    <colgroup>
+      <col span="1">
+      <col span="2">
+      <col span="1">
+    </colgroup>
+    <thead>
+      <tr>
+        <th scope="col">Student</th>
+        <th scope="col">Mathematics</th>
+        <th scope="col">English</th>
+        <th scope="col">Total</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Ayesha Siddiqui</td>
+        <td>92</td>
+        <td>88</td>
+        <td>180</td>
+      </tr>
+      <tr>
+        <td>Bilal Hussain</td>
+        <td>85</td>
+        <td>90</td>
+        <td>175</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Col elements carry no content of their own. They exist so a setting that belongs to a whole column, like its width, is written once instead of once per cell.</p>
+
+  <h2>2. headers: linking a cell to its headings</h2>
+  <p>Give each th an id, then point each td at the ids it belongs to with the headers attribute. A screen reader can then announce the full meaning of a cell instead of just its number:</p>
+  <table>
+    <caption>Class 8 A, Term Marks by Subject Group</caption>
+    <thead>
+      <tr>
+        <th id="student" scope="col">Student</th>
+        <th id="maths" scope="col">Mathematics</th>
+        <th id="science" scope="col">Science</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th id="ayesha" scope="row">Ayesha Siddiqui</th>
+        <td headers="ayesha maths">92</td>
+        <td headers="ayesha science">89</td>
+      </tr>
+      <tr>
+        <th id="bilal" scope="row">Bilal Hussain</th>
+        <td headers="bilal maths">85</td>
+        <td headers="bilal science">91</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>The cell with 92 belongs to Ayesha and to Mathematics, and the headers attribute says exactly that. In a plain table scope is enough, but in a table with grouped headings headers is the only way to be precise.</p>
+
+  <h2>3. scope values: col, row, colgroup, rowgroup</h2>
+  <p>Scope has four values. Use col for a heading above a column and row for a heading beside a row, which is what Day 3 showed. Use colgroup when one th heads a group of columns and rowgroup when one th heads a group of rows:</p>
+  <table>
+    <caption>Class 8, Mid Term Averages</caption>
+    <thead>
+      <tr>
+        <th scope="col">Class</th>
+        <th scope="colgroup" colspan="2">Languages</th>
+        <th scope="colgroup" colspan="2">Sciences</th>
+      </tr>
+      <tr>
+        <th scope="col">Section</th>
+        <th scope="col">English</th>
+        <th scope="col">Urdu</th>
+        <th scope="col">Mathematics</th>
+        <th scope="col">Science</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">8 A</th>
+        <td>88</td>
+        <td>91</td>
+        <td>87</td>
+        <td>90</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>Languages heads two columns and Sciences heads two columns, so both use scope colgroup. A heading that spans a group must say so, or a screen reader treats it as a heading for one column only.</p>
+
+  <p>Rule of thumb: use colgroup when a whole column shares a setting, and use headers when a table has grouped headings so every cell can say where it belongs.</p>
+</body>
+</html>

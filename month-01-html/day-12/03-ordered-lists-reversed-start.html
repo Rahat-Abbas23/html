@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 12: ordered lists that count down, start at a chosen number, skip numbers, and use letters or Roman numerals.">
+  <title>Day 12, Topic 3: Ordered Lists in Depth</title>
+</head>
+<body>
+  <h1>Day 12: Ordered lists in depth</h1>
+  <p>Day 1 made plain ordered lists that count up from 1. Four attributes change how the numbers run, and the list still does the counting for you, so you never type the numbers by hand.</p>
+
+  <h2>1. reversed: a countdown</h2>
+  <p>Reversed makes the list count down from the number of items to 1. A top readers countdown is a natural fit:</p>
+  <p>Top 5 readers this month:</p>
+  <ol reversed>
+    <li>Zainab Tariq, 14 books</li>
+    <li>Usman Ali, 12 books</li>
+    <li>Ayesha Siddiqui, 11 books</li>
+    <li>Bilal Hussain, 9 books</li>
+    <li>Omar Farooq, 8 books</li>
+  </ol>
+  <p>The list above shows 5 down to 1, with the top reader at number 5 on the page but first in the countdown. The order in the markup stays the same, only the numbers change.</p>
+
+  <h2>2. start: begin at a chosen number</h2>
+  <p>Start sets the first number. It is useful when one list continues where another list stopped, like a reading list split across two pages:</p>
+  <p>Reading list, part 1:</p>
+  <ol>
+    <li>The Tale of Peter Rabbit</li>
+    <li>Charlotte's Web</li>
+    <li>Matilda</li>
+  </ol>
+  <p>Reading list, part 2:</p>
+  <ol start="4">
+    <li>The Secret Garden</li>
+    <li>Anne of Green Gables</li>
+    <li>Little Women</li>
+  </ol>
+  <p>The second list starts at 4, so the two lists read as one list of six books. Without start the second list would restart at 1 and the numbering would lie.</p>
+
+  <h2>3. value: skip or repeat a number</h2>
+  <p>Value on a single li sets the number for that item, and the counting continues from there. It fits a ranking with a tie, where two readers share a place:</p>
+  <p>Quiz results, Class 8 A:</p>
+  <ol>
+    <li>Ayesha Siddiqui, 20 points</li>
+    <li>Bilal Hussain, 19 points</li>
+    <li value="2">Zainab Tariq, 19 points</li>
+    <li>Usman Ali, 17 points</li>
+  </ol>
+  <p>Bilal and Zainab both scored 19, so both are number 2, and Usman follows at number 4. The list keeps the real ranking instead of pretending the tie never happened.</p>
+
+  <h2>4. type: letters and Roman numerals</h2>
+  <p>Type changes the number style. The values are 1 for numbers, a and A for letters, and i and I for Roman numerals. A book contents list reads well in Roman numerals:</p>
+  <p>Contents:</p>
+  <ol type="I">
+    <li>The Library</li>
+    <li>Borrowing Rules</li>
+    <li>Reading Corners</li>
+    <li>The Book Fair</li>
+  </ol>
+  <p>Parts of a book use capitals, chapters inside a part can use small letters, and steps in a guide use plain numbers. The type you choose tells the reader what kind of list this is.</p>
+
+  <p>Rule of thumb: let the list do the counting. Change the numbers with attributes, never type the numbers by hand.</p>
+</body>
+</html>
