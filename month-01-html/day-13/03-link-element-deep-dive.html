@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 13: the link element in depth, stylesheets, icons, manifest, preload, prefetch and modulepreload.">
+  <title>Day 13, Topic 3: The Link Element in Depth</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="preload" href="style.css" as="style">
+  <link rel="prefetch" href="timetable.html">
+  <link rel="manifest" href="site.webmanifest">
+</head>
+<body>
+  <h1>Day 13: The link element, more than a stylesheet</h1>
+  <p>The <code>link</code> element sits in the head and connects the page to something outside it. Day 5 used it for a favicon and Day 7 used it for preload, but it does far more than those two jobs.</p>
+
+  <h2>1. Stylesheets, with media and order</h2>
+  <p>A stylesheet link loads CSS for the page. The media attribute limits it to one kind of screen, so a print stylesheet only applies when the page is printed.</p>
+  <p><code>&lt;link rel="stylesheet" href="print.css" media="print"&gt;</code></p>
+  <p>When two stylesheets set the same rule, the later one wins. Put the general rules first and the page specific rules last.</p>
+
+  <h2>2. Icons and the web app manifest</h2>
+  <p><code>rel="icon"</code> sets the small picture in the browser tab. Give it a type, like image/x-icon or image/png, and a sizes value when you have more than one size.</p>
+  <p><code>rel="manifest"</code> points to a file that names the site, its colours and its icons when a visitor adds it to a phone home screen. Ms Bloomrise Girls School and College, Danyore, Gilgit, uses a manifest so parents can open the school site like an app.</p>
+
+  <h2>3. Preload, prefetch and prerender</h2>
+  <p>These three tell the browser what to fetch early, and they are not the same job.</p>
+  <ul>
+    <li><code>preload</code> fetches something this page needs right now, like its stylesheet or a large font. Always add the as attribute, as="style", as="font" or as="image", so the browser knows what it is fetching.</li>
+    <li><code>prefetch</code> fetches something the visitor will probably need next, like the timetable page. It runs at low priority, after the current page is ready.</li>
+    <li><code>prerender</code> loads a whole page in the background, ready to show at once. Use it only for a page the visitor is almost certain to open, because it costs real work.</li>
+  </ul>
+
+  <h2>4. modulepreload and dns-prefetch</h2>
+  <p><code>rel="modulepreload"</code> fetches a JavaScript module early, ready for the script from Day 11 that imports it. <code>rel="dns-prefetch"</code>, from Day 7, only looks up the address of another site, so the first real request to it is faster.</p>
+  <p>Do not preload everything. Each preload is a promise that the page will use that file. A preload for a file the page never uses wastes the visitor's data and slows the page down.</p>
+
+  <h2>5. A checklist for the head of a page</h2>
+  <p>Charset first, then title, then description, then stylesheet links, then icon, then manifest, then only the preloads the page truly needs. That order keeps the page fast and the head easy to read.</p>
+</body>
+</html>

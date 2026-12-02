@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 13: form methods GET and POST, enctype values, file uploads, action, target and accept-charset.">
+  <title>Day 13, Topic 4: Form Methods and Enctype</title>
+</head>
+<body>
+  <h1>Day 13: How a form sends its data</h1>
+  <p>Days 3 and 5 built forms and validated them, and Day 8 set formaction and formmethod on single buttons. This page covers the form itself: which method it uses, how it packs the data, and where the data goes.</p>
+
+  <h2>1. GET, for asking, and POST, for sending</h2>
+  <p>GET puts the answers in the address bar, after a question mark. It is right for a search, because the visitor can bookmark the address and share it. It is wrong for passwords and long answers, because the address bar shows them and has a length limit.</p>
+  <form action="/search" method="get">
+    <label for="q">Search the library:</label>
+    <input type="search" id="q" name="q">
+    <button type="submit">Search</button>
+  </form>
+  <p>POST hides the answers in the body of the request. It is right for logins, admissions and anything that changes data on the server, like the School Management System login from the final project.</p>
+  <form action="/admission" method="post">
+    <label for="student">Student name:</label>
+    <input type="text" id="student" name="student" required>
+    <button type="submit">Apply</button>
+  </form>
+
+  <h2>2. Enctype, how the data is packed</h2>
+  <p>The enctype attribute only matters for POST forms. It has three values.</p>
+  <ul>
+    <li><code>application/x-www-form-urlencoded</code>, the default. Spaces become plus signs and special signs become codes. Right for plain text answers.</li>
+    <li><code>multipart/form-data</code>, required when the form uploads a file. Each answer travels as a separate part, so the file arrives whole.</li>
+    <li><code>text/plain</code>, plain readable text. Rarely used, and mostly useful for a quick test, because servers expect one of the other two.</li>
+  </ul>
+
+  <h2>3. File upload, the full setup</h2>
+  <p>A file upload needs three things together: method post, enctype multipart/form-data, and an input of type file. Miss one, and the file does not arrive.</p>
+  <form action="/upload-marks" method="post" enctype="multipart/form-data">
+    <label for="marks">Upload the marks sheet (CSV or PDF):</label>
+    <input type="file" id="marks" name="marks" accept=".csv,.pdf" required>
+    <button type="submit">Upload</button>
+  </form>
+  <p>The accept attribute, from Day 11, only guides the file picker. The server must still check the file type itself.</p>
+
+  <h2>4. Action, target and accept-charset</h2>
+  <p>The action attribute is the address that receives the data. Leave it out, and the form sends to the same page. The target attribute opens the result in a new tab with _blank, or in a named frame.</p>
+  <p>The accept-charset attribute lists the character sets the server accepts, usually UTF-8. It matters when a form carries Urdu text, from Day 6, because the wrong charset turns the words into broken signs.</p>
+  <p>A form with no action, no method and no enctype still works, but it sends a GET request to the same page with the default packing. Say what you mean on every form, so the next person reading the code knows what it does.</p>
+</body>
+</html>

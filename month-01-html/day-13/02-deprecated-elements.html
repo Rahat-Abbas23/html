@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 13: deprecated and obsolete HTML elements, what replaced them, and why old tags still render.">
+  <title>Day 13, Topic 2: Deprecated and Obsolete Elements</title>
+</head>
+<body>
+  <h1>Day 13: Old tags you should not use any more</h1>
+  <p>HTML keeps old elements working so old pages do not break, but working does not mean good. Deprecated elements still render, yet they mix look with meaning, and modern browsers may drop them without warning.</p>
+
+  <h2>1. Presentation tags with a modern replacement</h2>
+  <p>These tags only changed how text looked. CSS does the same job properly, and it keeps the meaning of the page separate from its look.</p>
+  <ul>
+    <li><code>font</code> set the face, size and colour of text. Use CSS font family, font size and color instead.</li>
+    <li><code>center</code> centred a block. Use CSS text align center or margin auto instead.</li>
+    <li><code>big</code> made text larger. Use CSS font size instead.</li>
+    <li><code>strike</code> drew a line through text. Use <code>s</code> for text that is no longer correct, or <code>del</code> for a removal, from Day 10.</li>
+    <li><code>u</code> underlined text. Underlining means a link on the web, so use CSS only when you truly need it, and never for plain emphasis.</li>
+  </ul>
+
+  <h2>2. Layout tags that browsers replaced</h2>
+  <p><code>frameset</code>, <code>frame</code> and <code>noframes</code> split a page into separate documents. They broke bookmarks, search and screen readers, so browsers removed them. A single page with header, nav and main, from Day 2, does the job.</p>
+  <p><code>marquee</code> scrolled text across the screen, and <code>blink</code> flashed it. Both were removed because moving text is hard to read and distracting. If motion is needed, CSS animation in Month 2 is the controlled way to add it.</p>
+  <p><code>applet</code> ran Java programs inside a page. Browsers no longer support it. A <code>canvas</code> drawing from Day 4, or a small script in Month 3, replaces it.</p>
+
+  <h2>3. Tags that look wrong but are still valid</h2>
+  <p>Not every old looking tag is obsolete. <code>b</code> and <code>i</code> are still valid, but they carry no meaning. Use <code>strong</code> when the words matter more, and <code>em</code> when the stress matters, from Day 2. Use <code>b</code> only to draw attention, like a keyword, and <code>i</code> only for a foreign phrase or a technical term.</p>
+  <p><code>hr</code> is still valid too. It means a change of topic, not just a line on the page.</p>
+
+  <h2>4. How to spot them in old code</h2>
+  <p>Open an old page and search for font, center, marquee, frame, applet, big and strike. Replace each one with the element that carries its meaning, then move the look into CSS. The page will look the same, and it will work better for search, for phones and for screen readers.</p>
+  <p>Ms Bloomrise Girls School and College, Danyore, Gilgit, rebuilt its old notice page this way. The notices kept their words, the colours moved to CSS, and the page passed the Day 8 validation checklist.</p>
+</body>
+</html>

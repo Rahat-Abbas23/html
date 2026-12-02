@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 13 capstone: a school exam results portal page, built with correct content categories, no deprecated tags, preloaded stylesheet, and a marks sheet upload form.">
+  <title>Ms Bloomrise Results Portal, Day 13 Capstone</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="preload" href="style.css" as="style">
+  <link rel="manifest" href="site.webmanifest">
+</head>
+<body>
+  <header>
+    <hgroup>
+      <h1>Ms Bloomrise Girls School and College</h1>
+      <p>Exam Results Portal, Danyore, Gilgit</p>
+    </hgroup>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="timetable.html">Timetable</a>
+      <a href="results.html" aria-current="page">Results</a>
+      <a href="fees.html">Fees</a>
+    </nav>
+  </header>
+
+  <main>
+    <article>
+      <h2>Term 1 results are ready</h2>
+      <p>Results for <strong>Class 8</strong> are published. Parents can check their child's result with the roll number, and teachers can upload the marks sheet below.</p>
+      <p><time datetime="2026-12-09">Published 9 December 2026</time></p>
+
+      <section aria-labelledby="check-heading">
+        <h3 id="check-heading">Check a result</h3>
+        <form action="/results" method="get">
+          <label for="roll">Roll number:</label>
+          <input type="text" id="roll" name="roll" inputmode="numeric" required>
+          <button type="submit">Check result</button>
+        </form>
+        <p>GET is the right method here, from Topic 4, because checking a result only asks for data and the address can be shared.</p>
+      </section>
+
+      <section aria-labelledby="top-heading">
+        <h3 id="top-heading">Top 3 students, Class 8</h3>
+        <ol reversed>
+          <li>Ayesha Khan, 487 marks</li>
+          <li>Fatima Zahra, 472 marks</li>
+          <li>Maryam Ali, 465 marks</li>
+        </ol>
+        <p>The list uses reversed from Day 12, so the first name shown is the top scorer.</p>
+      </section>
+
+      <section aria-labelledby="upload-heading">
+        <h3 id="upload-heading">Teacher upload, marks sheet</h3>
+        <form action="/upload-marks" method="post" enctype="multipart/form-data">
+          <label for="marks">Marks sheet (CSV or PDF):</label>
+          <input type="file" id="marks" name="marks" accept=".csv,.pdf" required>
+          <button type="submit">Upload</button>
+        </form>
+        <p>POST with multipart/form-data is the only correct setup for a file upload, from Topic 4.</p>
+      </section>
+
+      <section aria-labelledby="notes-heading">
+        <h3 id="notes-heading">Notes for parents</h3>
+        <ul>
+          <li>Result cards will be given in the parent meeting on Friday.</li>
+          <li>For a correction, contact the school office. The old fee of Rs 2,000 is <del>Rs 2,000</del> <ins>Rs 2,500</ins> from this term, using del and ins from Day 10.</li>
+          <li>No old tags are used on this page. The layout uses header, nav, main, article and section from Day 2, and every element sits in a content category where it belongs, from Topic 1.</li>
+        </ul>
+      </section>
+    </article>
+  </main>
+
+  <footer>
+    <address>Ms Bloomrise Girls School and College, Danyore, Gilgit</address>
+    <p>Built as the Day 13 capstone, combining content categories, deprecated tag replacement, the link element and form methods.</p>
+  </footer>
+</body>
+</html>
