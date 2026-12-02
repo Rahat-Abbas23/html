@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 11: download links with the download attribute, referrerpolicy, and the ping attribute.">
+  <title>Day 11, Topic 2: Download Links</title>
+</head>
+<body>
+  <h1>Day 11: Download links</h1>
+  <p>Day 1 showed a link that opens a page. Some links should not open anything. They should save a file to the reader's computer, like a timetable PDF or a fees sheet. Three attributes control that behaviour: download, referrerpolicy and ping.</p>
+
+  <h2>1. download: save the file instead of opening it</h2>
+  <p>Without download, a browser opens a PDF in its own viewer. With download, it saves the file:</p>
+  <p><a href="timetable.pdf">View timetable</a></p>
+  <p><a href="timetable.pdf" download>Download timetable</a></p>
+  <p>Give download a value to choose the saved file name:</p>
+  <p><a href="timetable.pdf" download="class-8-timetable.pdf">Download Class 8 timetable</a></p>
+  <p>Offer both links when it helps: one to view, one to download. A parent on a phone may want to view first and download later.</p>
+
+  <h2>2. download on the school site</h2>
+  <p>A noticeboard page can offer every document as a download:</p>
+  <ul>
+    <li><a href="fees.pdf" download="fees-structure-2026.pdf">Fees structure 2026</a></li>
+    <li><a href="admission-form.pdf" download>Admission form</a></li>
+    <li><a href="school-photo.jpg" download="ms-bloomrise-campus.jpg">Campus photo</a></li>
+  </ul>
+  <p>One warning: download only works for files on your own site. A link to a file on another site opens it instead, because the browser will not force a download from a site you do not control.</p>
+
+  <h2>3. referrerpolicy: what the next site learns about the click</h2>
+  <p>When a reader clicks a link, the browser usually tells the next site which page the click came from. The <code>referrerpolicy</code> attribute controls that:</p>
+  <p><a href="https://example.com" referrerpolicy="no-referrer">Visit example, sharing nothing</a></p>
+  <p><a href="https://example.com" referrerpolicy="same-origin">Visit example, sharing the page only on our own site</a></p>
+  <p><a href="https://example.com" referrerpolicy="strict-origin-when-cross-origin">Visit example, sharing only our site address</a></p>
+  <p>The value <code>no-referrer</code> shares nothing at all. The value <code>strict-origin-when-cross-origin</code> is the usual default: it shares only the site address, never the full page address, when the link leaves your site. Use <code>no-referrer</code> for links where privacy matters, like a link to a payment page.</p>
+
+  <h2>4. ping: counting clicks without JavaScript</h2>
+  <p>The <code>ping</code> attribute tells the browser to send a small silent message to an address when the link is clicked. It is a way to count downloads without a script:</p>
+  <p><a href="timetable.pdf" download ping="/count/timetable-download">Download timetable</a></p>
+  <p>The reader sees nothing. The school server records one more download. Use ping only on your own counting address, and only for links you own. A ping to a stranger's server would share the reader's click with someone they never chose.</p>
+
+  <p>Rule of thumb: download for files to keep, referrerpolicy for privacy on links that leave your site, ping only for your own download counts. Together they turn an ordinary link into a careful one.</p>
+</body>
+</html>

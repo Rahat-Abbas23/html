@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 11: the menu element for lists of actions and toolbars, and how menu differs from ul.">
+  <title>Day 11, Topic 1: The Menu Element</title>
+</head>
+<body>
+  <h1>Day 11: The menu element</h1>
+  <p>Day 2 showed ul for a plain list of items. The <code>&lt;menu&gt;</code> element is a list with a different meaning: a list of actions the reader can take, like the buttons in a toolbar or the items in an app menu.</p>
+
+  <h2>1. menu: a list of actions</h2>
+  <p>A menu holds list items, and each item usually holds a button or a link. This toolbar lets a teacher act on a class list:</p>
+  <menu>
+    <li><button type="button">Add student</button></li>
+    <li><button type="button">Mark attendance</button></li>
+    <li><button type="button">Print list</button></li>
+  </menu>
+  <p>By default a menu looks like a bulleted list, because it is a list. In Month 2, CSS will turn it into a real toolbar row. The meaning is already there in the HTML, which is what matters now.</p>
+
+  <h2>2. menu or ul: which one to use</h2>
+  <p>Use <code>&lt;ul&gt;</code> when the list is information to read, for example a list of subjects or a list of names. Use <code>&lt;menu&gt;</code> when every item is something to do, for example a list of buttons or commands.</p>
+  <ul>
+    <li>English</li>
+    <li>Mathematics</li>
+    <li>Science</li>
+  </ul>
+  <menu>
+    <li><button type="button">Open English</button></li>
+    <li><button type="button">Open Mathematics</button></li>
+    <li><button type="button">Open Science</button></li>
+  </menu>
+  <p>The first list is read. The second list is used. That is the whole difference, and it helps screen readers and search tools understand the page.</p>
+
+  <h2>3. A menu of links</h2>
+  <p>Menu items can hold links instead of buttons, for a row of quick actions on a school site:</p>
+  <menu>
+    <li><a href="timetable.html">View timetable</a></li>
+    <li><a href="fees.html">Pay fees</a></li>
+    <li><a href="results.html">Check results</a></li>
+  </menu>
+  <p>A nav element from Day 2 holds the main navigation of the whole site. A menu holds a smaller set of actions inside one page or one tool, like the actions on a single class page.</p>
+
+  <h2>4. A nested menu</h2>
+  <p>A menu item can hold another menu, for grouped actions:</p>
+  <menu>
+    <li>
+      Notices
+      <menu>
+        <li><button type="button">New notice</button></li>
+        <li><button type="button">Edit notice</button></li>
+      </menu>
+    </li>
+    <li>
+      Students
+      <menu>
+        <li><button type="button">Add student</button></li>
+        <li><button type="button">Remove student</button></li>
+      </menu>
+    </li>
+  </menu>
+  <p>Keep nesting shallow, one level deep. A deep tree of menus is hard to use, on a phone most of all.</p>
+
+  <p>Rule of thumb: if every item in the list is an action, use menu. If the list is facts to read, use ul. The tag you choose tells the reader what the list is for.</p>
+</body>
+</html>

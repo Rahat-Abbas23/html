@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 11 capstone: a school admin toolbar page combining the menu element, download links, deferred scripts and the new input types.">
+  <title>Day 11, Capstone: School Admin Toolbar</title>
+  <script src="toolbar.js" defer></script>
+</head>
+<body>
+  <header>
+    <hgroup>
+      <h1>Ms Bloomrise Admin Toolbar</h1>
+      <p>One place for the daily admin actions</p>
+    </hgroup>
+    <search>
+      <form>
+        <label for="adminSearch">Search students and notices</label>
+        <input type="search" id="adminSearch" name="q" enterkeyhint="search" autofocus>
+      </form>
+    </search>
+  </header>
+
+  <nav>
+    <menu>
+      <li><button type="button" accesskey="n">New notice</button></li>
+      <li><button type="button" accesskey="a">Mark attendance</button></li>
+      <li><button type="button" accesskey="p">Print list</button></li>
+    </menu>
+  </nav>
+
+  <main>
+    <section>
+      <h2>Downloads</h2>
+      <p>Everything the office shares most, ready to save:</p>
+      <ul>
+        <li><a href="timetable.pdf" download="class-8-timetable.pdf" referrerpolicy="no-referrer">Download Class 8 timetable</a></li>
+        <li><a href="fees.pdf" download="fees-structure-2026.pdf">Download fees structure 2026</a></li>
+        <li><a href="admission-form.pdf" download>Download admission form</a></li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Page settings</h2>
+      <form>
+        <label for="themeColour">Theme colour</label>
+        <input type="color" id="themeColour" name="themeColour" value="#ff6b35">
+
+        <label for="textSize">Notice text size</label>
+        <input type="range" id="textSize" name="textSize" min="12" max="24" step="1" value="16">
+        <output id="textSizeOut" for="textSize">16</output>
+
+        <label for="logoUpload">Upload school logo</label>
+        <input type="file" id="logoUpload" name="logoUpload" accept="image/*">
+
+        <label for="noticeText">Quick notice (English or Urdu)</label>
+        <input type="text" id="noticeText" name="noticeText" dirname="noticeText.dir" autocapitalize="sentences" enterkeyhint="done">
+
+        <button type="submit">Save settings</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>Toolbar scripts load with defer, from the head, so the page shows first and the code follows. The search box takes focus on load, and Alt plus N, A or P jumps straight to the three toolbar actions.</p>
+    <address>Ms Bloomrise Girls School and College, Danyore, Gilgit</address>
+  </footer>
+
+  <script>
+    var slider = document.getElementById("textSize");
+    var out = document.getElementById("textSizeOut");
+    slider.addEventListener("input", function () { out.textContent = slider.value; });
+  </script>
+</body>
+</html>

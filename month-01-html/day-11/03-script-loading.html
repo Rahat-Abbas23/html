@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 11: script loading with defer, async, and type module, and when to use each one.">
+  <title>Day 11, Topic 3: Script Loading</title>
+</head>
+<body>
+  <h1>Day 11: Script loading</h1>
+  <p>Day 4 used canvas and Day 9 used a template, both with a small script. Until now every script ran exactly where it sat in the page. Three words on the script tag change when it runs: defer, async, and type module. Getting this right keeps the page fast.</p>
+
+  <h2>1. A plain script blocks the page</h2>
+  <p>A normal script tag stops the browser while it loads and runs:</p>
+  <pre><code>&lt;script src="app.js"&gt;&lt;/script&gt;</code></pre>
+  <p>The browser reads the page, reaches the script, waits for the file, runs it, and only then carries on reading the rest of the page. A slow script makes the whole page feel slow, so a plain script belongs at the end of the body, after the content it does not need to block.</p>
+
+  <h2>2. defer: wait for the page, then run in order</h2>
+  <p>The <code>defer</code> attribute tells the browser to load the script in the background and run it only after the page is fully read:</p>
+  <pre><code>&lt;script src="menu.js" defer&gt;&lt;/script&gt;
+&lt;script src="notices.js" defer&gt;&lt;/script&gt;</code></pre>
+  <p>Deferred scripts run in the order they appear, and they always run after the page is parsed, so they can safely touch any element on the page. This is the best choice for most of your own scripts, like the toolbar and the noticeboard code on a school site.</p>
+
+  <h2>3. async: run as soon as it arrives</h2>
+  <p>The <code>async</code> attribute also loads in the background, but the script runs the moment it arrives, even if the page is only half read:</p>
+  <pre><code>&lt;script src="analytics.js" async&gt;&lt;/script&gt;</code></pre>
+  <p>Async scripts do not run in order, so use async only for a script that stands alone and touches nothing else, like a visitor counter or an analytics file. Never use async for two scripts where one needs the other.</p>
+
+  <h2>4. type module: the modern way</h2>
+  <p>A module script is deferred by default, and it can import code from other files:</p>
+  <pre><code>&lt;script type="module" src="app.js"&gt;&lt;/script&gt;</code></pre>
+  <p>Inside <code>app.js</code> you can write <code>import { showNotice } from "./notices.js";</code> and share code between files without loading everything in one big file. Module scripts are the way the School Management System will organise its JavaScript in Month 3, one module per feature.</p>
+
+  <h2>5. Which one to choose</h2>
+  <ul>
+    <li>Your own page script that needs the page content: <code>defer</code>, or <code>type="module"</code></li>
+    <li>A standalone third party script, like analytics: <code>async</code></li>
+    <li>A tiny script that must run before the page shows, like a theme choice: plain script in the head, kept very short</li>
+  </ul>
+  <p>A deferred script can use document.getElementById straight away, because the page is already read when it runs. A plain script in the head cannot, because the element does not exist yet.</p>
+
+  <p>Rule of thumb: defer your own scripts, async for standalone extras, module when you split code into files. The page loads first, the scripts follow, and the reader never waits on code they cannot see.</p>
+
+  <script>
+    document.querySelector("h1").textContent = "Day 11: Script loading";
+  </script>
+</body>
+</html>

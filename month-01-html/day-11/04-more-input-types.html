@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 11: more input types, color, range and file, plus autocapitalize, enterkeyhint and dirname.">
+  <title>Day 11, Topic 4: More Input Types</title>
+</head>
+<body>
+  <h1>Day 11: More input types</h1>
+  <p>Day 1 and Day 3 covered text, email, password, number, date and more. Three input types are still unused: color, range and file. Three small attributes make phone typing easier: autocapitalize, enterkeyhint and dirname. Together they cover the inputs a school form actually needs.</p>
+
+  <h2>1. color: let the reader pick a colour</h2>
+  <p>The <code>color</code> type opens the browser colour picker:</p>
+  <form>
+    <label for="theme">Pick a theme colour</label>
+    <input type="color" id="theme" name="theme" value="#ff6b35">
+  </form>
+  <p>The value is always a hex colour like #ff6b35, which is the orange of this learning series. A school admin can pick a theme colour, and the site stores that one value.</p>
+
+  <h2>2. range: a slider instead of a number box</h2>
+  <p>The <code>range</code> type shows a slider. Set min, max, step and a starting value:</p>
+  <form>
+    <label for="size">Notice text size</label>
+    <input type="range" id="size" name="size" min="12" max="24" step="1" value="16">
+    <output id="sizeOut" for="size">16</output>
+  </form>
+  <p>A slider is better than a number box when the exact number matters less than the feel, like a text size or a volume level. Show the current value next to it in an output element from Day 6, so the reader knows what they picked.</p>
+
+  <h2>3. file: upload a file, with accept and capture</h2>
+  <p>The <code>file</code> type opens the file picker. The <code>accept</code> attribute limits what the reader can choose:</p>
+  <form>
+    <label for="logo">Upload school logo (image only)</label>
+    <input type="file" id="logo" name="logo" accept="image/*">
+    <label for="report">Upload report (PDF only)</label>
+    <input type="file" id="report" name="report" accept=".pdf">
+    <label for="photos">Upload class photos</label>
+    <input type="file" id="photos" name="photos" accept="image/*" multiple>
+  </form>
+  <p>On a phone, <code>capture</code> opens the camera instead of the file list:</p>
+  <form>
+    <label for="snap">Take a photo of the noticeboard</label>
+    <input type="file" id="snap" name="snap" accept="image/*" capture="environment">
+  </form>
+  <p>The value <code>environment</code> asks for the back camera. The value <code>user</code> asks for the front camera. Always keep accept in place, so a reader cannot upload the wrong kind of file by mistake.</p>
+
+  <h2>4. autocapitalize and enterkeyhint: friendlier phone typing</h2>
+  <p>On a phone keyboard, <code>autocapitalize</code> controls capital letters and <code>enterkeyhint</code> changes the enter key label:</p>
+  <form>
+    <label for="studentName">Student name</label>
+    <input type="text" id="studentName" name="studentName" autocapitalize="words" enterkeyhint="next">
+    <label for="searchBox">Search notices</label>
+    <input type="search" id="searchBox" name="searchBox" autocapitalize="none" enterkeyhint="search">
+  </form>
+  <p>Names get <code>words</code>, so each word starts with a capital. A search box gets <code>none</code> and <code>search</code>, so the keyboard shows a search key. Other enterkeyhint values are go, send, done and previous. Small touches, and they make a form feel made for the phone in the reader's hand.</p>
+
+  <h2>5. dirname: send the text direction with the form</h2>
+  <p>When a form accepts more than one language, the server needs to know the direction of what was typed. The <code>dirname</code> attribute sends it:</p>
+  <form>
+    <label for="note">Notice text (English or Urdu)</label>
+    <input type="text" id="note" name="note" dirname="note.dir">
+  </form>
+  <p>If the reader types in Urdu, the form sends <code>note.dir=rtl</code> along with the text. If they type in English, it sends <code>ltr</code>. The school site can then display the notice in the right direction without guessing.</p>
+
+  <p>Rule of thumb: colour picker for a colour, slider for a rough value, file with accept for uploads, and autocapitalize with enterkeyhint so the phone keyboard helps instead of getting in the way.</p>
+
+  <script>
+    var slider = document.getElementById("size");
+    var out = document.getElementById("sizeOut");
+    slider.addEventListener("input", function () { out.textContent = slider.value; });
+  </script>
+</body>
+</html>
