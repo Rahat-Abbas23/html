@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 10: pre, kbd, samp, var and wbr, for code, keys, output, variables and long words.">
+  <title>Day 10, Topic 4: Preformatted and Computer Text</title>
+</head>
+<body>
+  <h1>Day 10: Preformatted and computer text</h1>
+  <p>Day 2 showed <code>code</code> in a sentence. These five elements handle the rest of computer text: text that keeps its spacing, keys to press, program output, variables, and long words that need a break point.</p>
+
+  <h2>1. pre: keep the spacing</h2>
+  <p>A normal paragraph collapses extra spaces and line breaks. <code>&lt;pre&gt;</code> keeps them exactly as typed:</p>
+  <pre><code>&lt;h1&gt;Hello, Class 8&lt;/h1&gt;
+&lt;p&gt;Welcome to the computer lab.&lt;/p&gt;</code></pre>
+  <p>Use <code>pre</code> for code blocks, poems and anything where the spacing matters. Put a <code>code</code> element inside it when the block is code, as above.</p>
+
+  <h2>2. kbd: keys to press</h2>
+  <p>Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save your work.</p>
+  <p><code>&lt;kbd&gt;</code> marks keyboard input, so the reader knows which keys to press. For a single key, wrap that key alone, as in <kbd>Enter</kbd>.</p>
+
+  <h2>3. samp and var: output and variables</h2>
+  <p>The program printed <samp>Hello, Class 8</samp>.</p>
+  <p><code>&lt;samp&gt;</code> is sample output from a program, the words the computer printed back. <code>&lt;var&gt;</code> is a variable in maths or code, like <var>l</var> times <var>w</var> for the area of a rectangle.</p>
+
+  <h2>4. wbr: a safe place to break a long word</h2>
+  <p>A long link can overflow a small screen. <code>&lt;wbr&gt;</code> tells the browser it may break the line here if it needs to:</p>
+  <p>Practice page: https://example.com/<wbr>maths/<wbr>class8/<wbr>quadratic/<wbr>practice</p>
+  <p>Without <code>wbr</code> the browser may break the link in the middle of a word, or not break it at all and push it off the screen. With <code>wbr</code> the breaks happen only at the safe points you chose.</p>
+
+  <p>Rule of thumb: use these elements for computer text only. For a code block, use <code>pre</code> with <code>code</code> inside it, and use <code>kbd</code> only for keys the reader really presses.</p>
+</body>
+</html>

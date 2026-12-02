@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 10: del, ins and s, showing what changed in a document.">
+  <title>Day 10, Topic 2: Editing Elements</title>
+</head>
+<body>
+  <h1>Day 10: Editing elements</h1>
+  <p>Day 5 covered elements that say what text means. These three say what changed: text that was removed, text that was added, and text that is no longer correct.</p>
+
+  <h2>1. del and ins: show a change</h2>
+  <p>The monthly fee changed this term: <del>Rs 2,000</del> <ins>Rs 2,500</ins> from January.</p>
+  <p><code>&lt;del&gt;</code> marks text that was removed, and browsers strike it through. <code>&lt;ins&gt;</code> marks text that was added, and browsers underline it. Use them together to show an edit, like a fee update or a corrected mark:</p>
+  <p>Ayesha scored <del>78</del> <ins>88</ins> in mathematics after the paper was rechecked.</p>
+  <p>Both elements can carry a <code>cite</code> attribute with a link to the source of the change, and a <code>datetime</code> attribute with the date it happened.</p>
+
+  <h2>2. s: no longer correct, but not deleted</h2>
+  <p>The old timetable is <s>available at the school office</s> and the new one is on the noticeboard.</p>
+  <p><code>&lt;s&gt;</code> is for text that is no longer accurate, like an old price, an old date or an old offer. It is not the same as <code>&lt;del&gt;</code>: <code>del</code> means the text was removed from the document, while <code>s</code> means the text is still there but is wrong now.</p>
+
+  <h2>3. Both together: a corrected notice</h2>
+  <p>Here is how a school notice looks when the date moves:</p>
+  <p>The parent teacher meeting is on <del>Friday</del> <ins>Saturday</ins> at 10 in the morning. <s>Please bring the old fee card.</s> Please bring the new fee card.</p>
+  <p>The reader can see exactly what changed, which is much clearer than silently rewriting the notice.</p>
+
+  <p>Rule of thumb: use <code>del</code> and <code>ins</code> for edits, <code>s</code> for outdated information, and never use them just for a strike through look. A plain strike through look with no meaning is a CSS job for Month 2.</p>
+</body>
+</html>

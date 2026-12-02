@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 10: ruby annotations, rt and rp, showing pronunciation above Urdu and Japanese words.">
+  <title>Day 10, Topic 1: Ruby Annotations</title>
+</head>
+<body>
+  <h1>Day 10: Ruby annotations</h1>
+  <p>Day 7 showed how to mark the language and direction of a page. Ruby annotations go one step further: they show how to read a word, printed small above it.</p>
+
+  <h2>1. ruby and rt: a small reading above a word</h2>
+  <p>The town where I live is <ruby>دنیور<rt>Danyore</rt></ruby>. The <code>&lt;ruby&gt;</code> element wraps the base word, and <code>&lt;rt&gt;</code> holds the reading. The browser prints the reading small, above the base word:</p>
+  <p>My name is <ruby>راحت<rt>Rahat</rt></ruby>, and I study at Ms Bloomrise Girls School and College.</p>
+  <p>Use ruby when the reader may not know how to pronounce a word, for example a name in Urdu script with its romanized reading above it.</p>
+
+  <h2>2. rp: a fallback for old browsers</h2>
+  <p>Some very old browsers do not understand ruby. The <code>&lt;rp&gt;</code> element holds parentheses that only those browsers show:</p>
+  <p><ruby>学校<rp>(</rp><rt>がっこう</rt><rp>)</rp></ruby> means school in Japanese, read as gakkou.</p>
+  <p>A modern browser hides the <code>&lt;rp&gt;</code> parentheses and shows the reading above the word. An old browser shows the reading in parentheses after the word instead. Either way the reader gets the pronunciation.</p>
+
+  <h2>3. Ruby in a school page</h2>
+  <p>A class list can show every student name in Urdu script with its reading above it:</p>
+  <ul>
+    <li><ruby>راحت<rt>Rahat</rt></ruby> Abbas</li>
+    <li><ruby>سمرن<rt>Simran</rt></ruby> Fida</li>
+    <li><ruby>کرن<rt>Kiran</rt></ruby> Raees</li>
+  </ul>
+  <p>One rule: put the <code>&lt;rt&gt;</code> right after the base text it explains, and keep the reading short. A long reading above a short word looks crowded, so use one or two words at most.</p>
+
+  <p>Rule of thumb: use ruby for pronunciation help, not for decoration. If the reader already knows how to read the word, plain text is enough.</p>
+</body>
+</html>

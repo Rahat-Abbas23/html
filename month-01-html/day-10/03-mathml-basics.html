@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 10: MathML, writing real maths in HTML with math, mi, mo, mn, msup, msub, mfrac and msqrt.">
+  <title>Day 10, Topic 3: MathML Basics</title>
+</head>
+<body>
+  <h1>Day 10: MathML basics</h1>
+  <p>Day 2 showed <code>sub</code> and <code>sup</code> for simple powers like 2 cubed. Real maths needs more: fractions, square roots and full formulas. MathML is HTML for maths, and browsers render it as proper notation.</p>
+
+  <h2>1. math, mi, mo, mn: the building blocks</h2>
+  <p>Every MathML formula sits inside <code>&lt;math&gt;</code>. Inside it, <code>&lt;mi&gt;</code> is a variable, <code>&lt;mo&gt;</code> is an operator and <code>&lt;mn&gt;</code> is a number:</p>
+  <p><math><mi>x</mi><mo>+</mo><mn>2</mn></math> is x plus 2, written as one variable, one operator and one number.</p>
+
+  <h2>2. msup and msub: powers and indexes</h2>
+  <p><code>&lt;msup&gt;</code> puts a superscript on a base, and <code>&lt;msub&gt;</code> puts a subscript on it:</p>
+  <p>x squared: <math><msup><mi>x</mi><mn>2</mn></msup></math></p>
+  <p>Water: <math><msub><mi>H</mi><mn>2</mn></msub><mi>O</mi></math></p>
+  <p>The first child of <code>msup</code> or <code>msub</code> is the base, and the second child is the power or the index.</p>
+
+  <h2>3. mfrac and msqrt: fractions and roots</h2>
+  <p><code>&lt;mfrac&gt;</code> takes two children, the top number and the bottom number:</p>
+  <p>One half: <math><mfrac><mn>1</mn><mn>2</mn></mfrac></math></p>
+  <p><code>&lt;msqrt&gt;</code> draws a square root around its contents:</p>
+  <p>Square root of 16: <math><msqrt><mn>16</mn></msqrt></math> equals 4.</p>
+
+  <h2>4. A full formula: the quadratic formula</h2>
+  <p>Parts are grouped with <code>&lt;mrow&gt;</code> so the browser knows what belongs together:</p>
+  <p><math><mi>x</mi><mo>=</mo><mfrac><mrow><mo>&minus;</mo><mi>b</mi><mo>&plusmn;</mo><msqrt><msup><mi>b</mi><mn>2</mn></msup><mo>&minus;</mo><mn>4</mn><mi>a</mi><mi>c</mi></msqrt></mrow><mrow><mn>2</mn><mi>a</mi></mrow></mfrac></math></p>
+  <p>That is the quadratic formula: x equals minus b, plus or minus the square root of b squared minus 4ac, all over 2a. Without MathML it would be a flat line of text that is hard to read.</p>
+
+  <p>Rule of thumb: use MathML for maths, not for layout and not for faking a fraction with a slash. Group parts with <code>mrow</code> so the formula stays readable in the code as well as on the page.</p>
+</body>
+</html>
