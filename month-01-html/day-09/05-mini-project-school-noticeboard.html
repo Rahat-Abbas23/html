@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 9 capstone: a school noticeboard page combining search, an image map, a class picker, templates and a noscript fallback.">
+  <meta property="og:title" content="School Noticeboard">
+  <meta property="og:description" content="Notices, timetable and office map for Ms Bloomrise Girls School and College.">
+  <title>Day 9 - Capstone: School Noticeboard</title>
+</head>
+<body id="top">
+  <a href="#main">Skip to main content</a>
+  <header>
+    <hgroup>
+      <h1>Ms Bloomrise Girls School and College</h1>
+      <p>School noticeboard for students, teachers and parents.</p>
+    </hgroup>
+    <search>
+      <form action="/search" method="get">
+        <label for="notice-search">Search notices:</label>
+        <input type="search" id="notice-search" name="q" placeholder="Try exams or admissions">
+        <button type="submit">Search</button>
+      </form>
+    </search>
+  </header>
+
+  <nav aria-label="Breadcrumb">
+    <ol>
+      <li><a href="#home">Home</a></li>
+      <li aria-current="page">Noticeboard</li>
+    </ol>
+  </nav>
+
+  <main id="main">
+    <h2>Latest notices</h2>
+    <p>Notices are filled in from a template, so adding a new one means adding one line of data, not rewriting the page.</p>
+    <template id="notice-template">
+      <article>
+        <h3>Notice title</h3>
+        <p>Notice text goes here.</p>
+      </article>
+    </template>
+    <div id="notice-board"></div>
+    <noscript>
+      <article>
+        <h3>Admissions open</h3>
+        <p>Admissions are open for the new session. Visit the school office for a form.</p>
+      </article>
+      <article>
+        <h3>Parent teacher meeting</h3>
+        <p>The parent teacher meeting is on Saturday at 10 in the morning.</p>
+      </article>
+    </noscript>
+
+    <h2>Find your class timetable</h2>
+    <form action="/timetable" method="get">
+      <p>
+        <label for="class">Choose a class:</label>
+        <select id="class" name="class">
+          <optgroup label="Primary">
+            <option value="1">Class 1</option>
+            <option value="2">Class 2</option>
+            <option value="3">Class 3</option>
+          </optgroup>
+          <optgroup label="Middle">
+            <option value="6">Class 6</option>
+            <option value="7">Class 7</option>
+            <option value="8" selected>Class 8</option>
+          </optgroup>
+          <optgroup label="Secondary">
+            <option value="9">Class 9</option>
+            <option value="10">Class 10</option>
+          </optgroup>
+        </select>
+      </p>
+      <p>
+        <button type="submit">Show timetable</button>
+        <button type="reset">Clear</button>
+      </p>
+    </form>
+    <p>The full timetable is also available as a PDF:</p>
+    <object data="https://www.w3.org/WAI/ER/tests/xhtml/testsuite/resources/pdf/dummy.pdf" type="application/pdf" width="600" height="300">
+      <p>Your browser cannot show the PDF here. <a href="https://www.w3.org/WAI/ER/tests/xhtml/testsuite/resources/pdf/dummy.pdf">Download the timetable PDF instead</a>.</p>
+    </object>
+
+    <h2>School office map</h2>
+    <p>Click a part of the picture to jump to it. The picture is the W3Schools sample image, and the map areas match that image.</p>
+    <img src="https://www.w3schools.com/html/workplace.jpg" alt="Office with a computer, a phone and a cup of coffee" usemap="#office-map" width="400" height="379">
+    <map name="office-map">
+      <area shape="rect" coords="34,44,270,350" href="#computer" alt="Computer">
+      <area shape="rect" coords="290,172,333,250" href="#phone" alt="Phone">
+      <area shape="circle" coords="337,300,44" href="#coffee" alt="Cup of coffee">
+    </map>
+    <h3 id="computer">Computer</h3>
+    <p>The school office computer, for admissions and records.</p>
+    <h3 id="phone">Phone</h3>
+    <p>The school office phone, for parent calls.</p>
+    <h3 id="coffee">Coffee</h3>
+    <p>The staff room, where teachers meet between classes.</p>
+  </main>
+
+  <footer>
+    <address>
+      Ms Bloomrise Girls School and College, Gilgit, Pakistan.
+      <a href="mailto:rahatabbas367@gmail.com">rahatabbas367@gmail.com</a>
+    </address>
+    <p>Last updated: <time datetime="2026-12-05">5 December 2026</time>. <a href="#top">Back to top</a></p>
+  </footer>
+
+  <script>
+    var notices = [
+      { title: "Admissions open", text: "Admissions are open for the new session. Visit the school office for a form." },
+      { title: "Parent teacher meeting", text: "The parent teacher meeting is on Saturday at 10 in the morning." },
+      { title: "Exam timetable published", text: "The final exam timetable is now on the notice board." }
+    ];
+    var board = document.getElementById("notice-board");
+    var template = document.getElementById("notice-template");
+    notices.forEach(function (notice) {
+      var copy = template.content.cloneNode(true);
+      copy.querySelector("h3").textContent = notice.title;
+      copy.querySelector("p").textContent = notice.text;
+      board.appendChild(copy);
+    });
+  </script>
+</body>
+</html>

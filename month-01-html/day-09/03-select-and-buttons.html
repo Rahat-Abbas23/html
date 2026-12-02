@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 9: select lists with optgroup and multiple, and the three button types.">
+  <title>Day 9 - Topic 3: Select Lists and Buttons</title>
+</head>
+<body>
+  <h1>Day 9: Select lists and buttons</h1>
+  <p>Day 3 showed radio buttons and checkboxes for choosing, and Day 6 showed <code>&lt;datalist&gt;</code> for suggestions. This file covers the fixed choice list, <code>&lt;select&gt;</code>, and the three kinds of <code>&lt;button&gt;</code>.</p>
+
+  <h2>1. select with optgroup: choices in groups</h2>
+  <p>When the choices fall into groups, <code>&lt;optgroup&gt;</code> adds a heading for each group. This class picker groups classes by stage, which is exactly what the School Management System will need:</p>
+  <form action="/timetable" method="get">
+    <p>
+      <label for="class">Choose a class:</label>
+      <select id="class" name="class">
+        <optgroup label="Primary">
+          <option value="1">Class 1</option>
+          <option value="2">Class 2</option>
+          <option value="3">Class 3</option>
+        </optgroup>
+        <optgroup label="Middle">
+          <option value="6">Class 6</option>
+          <option value="7">Class 7</option>
+          <option value="8" selected>Class 8</option>
+        </optgroup>
+        <optgroup label="Secondary">
+          <option value="9">Class 9</option>
+          <option value="10">Class 10</option>
+        </optgroup>
+      </select>
+    </p>
+    <p><button type="submit">Show timetable</button></p>
+  </form>
+  <p><code>selected</code> picks the starting value, Class 8 here. The group labels are headings only, you cannot select them. A <code>&lt;select&gt;</code> is for a fixed list of choices. If the visitor should be able to type their own answer too, use a <code>&lt;datalist&gt;</code> instead, as Day 6 showed.</p>
+
+  <h2>2. multiple and size: pick more than one</h2>
+  <form action="/subjects" method="get">
+    <p>
+      <label for="subjects">Choose your subjects (hold Ctrl or Cmd to pick more than one):</label>
+      <select id="subjects" name="subjects" multiple size="4">
+        <option value="english">English</option>
+        <option value="urdu">Urdu</option>
+        <option value="maths">Mathematics</option>
+        <option value="science">Science</option>
+        <option value="computer" disabled>Computer Science (full)</option>
+      </select>
+    </p>
+    <p><button type="submit">Save subjects</button></p>
+  </form>
+  <p><code>multiple</code> lets the visitor pick several options, and <code>size="4"</code> shows four rows at once instead of a closed dropdown. A <code>disabled</code> option is visible but cannot be picked, which is useful for a subject that is full. Tell the visitor how to pick more than one, because not everyone knows the Ctrl key trick.</p>
+
+  <h2>3. The three button types</h2>
+  <form action="/admission" method="post">
+    <p>
+      <label for="student-name">Student name:</label>
+      <input type="text" id="student-name" name="student-name" required>
+    </p>
+    <p>
+      <button type="submit">Submit admission</button>
+      <button type="reset">Clear the form</button>
+      <button type="button">Check name (needs JavaScript)</button>
+    </p>
+  </form>
+  <ul>
+    <li><code>type="submit"</code> sends the form. This is the default, so a button with no type is a submit button too.</li>
+    <li><code>type="reset"</code> clears every field in the form back to its starting value. Use it rarely, because one wrong click wipes out a long form.</li>
+    <li><code>type="button"</code> does nothing on its own. It is a hook for JavaScript, which Month 3 will cover.</li>
+  </ul>
+  <p>Always write the type out in full, even when submit is the default. It makes the intent clear to the next person reading the code, and it stops a button inside a form from submitting by accident.</p>
+</body>
+</html>

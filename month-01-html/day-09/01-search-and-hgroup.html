@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 9: the search element and hgroup, grouping a heading with its subtitle and marking search as a landmark.">
+  <title>Day 9 - Topic 1: Search and Hgroup</title>
+</head>
+<body>
+  <h1>Day 9: Search and hgroup</h1>
+  <p>Day 2 showed semantic layout and Day 7 showed landmarks. Two newer elements finish that picture: <code>&lt;search&gt;</code> marks the search part of a page, and <code>&lt;hgroup&gt;</code> groups a heading with its subtitle so they read as one unit.</p>
+
+  <h2>1. search: a landmark for finding things</h2>
+  <p>Most sites have a search box. Wrapping its form in <code>&lt;search&gt;</code> tells browsers and screen readers that this is the search area, the same way <code>&lt;nav&gt;</code> marks navigation:</p>
+  <search>
+    <form action="/search" method="get">
+      <label for="site-search">Search the school website:</label>
+      <input type="search" id="site-search" name="q" placeholder="Try admissions or timetable">
+      <button type="submit">Search</button>
+    </form>
+  </search>
+  <p>Use <code>type="search"</code> for the input, not <code>type="text"</code>. On a phone it can show a search key, and browsers may add a clear button. The older way to do the same thing is <code>&lt;form role="search"&gt;</code>, so use <code>&lt;search&gt;</code> when you can and <code>role="search"</code> only if you need to support a very old browser.</p>
+  <p>One rule: put the search box where people expect it, usually in the header, and keep it to one search area per page unless each one has its own label.</p>
+
+  <h2>2. hgroup: a heading and its subtitle, together</h2>
+  <p>A page title often has a short line under it, like a school name and its motto. <code>&lt;hgroup&gt;</code> groups them so the outline treats them as one heading:</p>
+  <hgroup>
+    <h2>Ms Bloomrise Girls School and College</h2>
+    <p>Learning today, leading tomorrow.</p>
+  </hgroup>
+  <p>Inside <code>&lt;hgroup&gt;</code> you may only put headings (<code>h1</code> to <code>h6</code>) and paragraphs. Do not put links, buttons or images in it. The paragraph is the subtitle, not a second heading, so a screen reader announces the group once.</p>
+
+  <h2>3. Both together: a school site header</h2>
+  <p>Here is how a real header uses both elements at once:</p>
+  <header>
+    <hgroup>
+      <h2>Ms Bloomrise Girls School and College</h2>
+      <p>Admissions open for the new session.</p>
+    </hgroup>
+    <search>
+      <form action="/search" method="get">
+        <label for="header-search">Search:</label>
+        <input type="search" id="header-search" name="q">
+        <button type="submit">Go</button>
+      </form>
+    </search>
+  </header>
+  <p>The heading group says what the site is. The search landmark says where to look for things. A visitor using a keyboard can jump straight to the search landmark instead of tabbing through the whole header, which is the same idea as the skip link from Day 3.</p>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 9: noscript fallback, template cloning, and slots in web components.">
+  <title>Day 9 - Topic 4: Noscript, Templates and Slots</title>
+</head>
+<body>
+  <h1>Day 9: Noscript, templates and slots</h1>
+  <p>Day 4 introduced <code>&lt;template&gt;</code> as HTML the browser hides until JavaScript copies it in. This file finishes that idea: what to show when JavaScript is off, how to actually copy a template in, and how slots let you reuse a piece of page.</p>
+
+  <h2>1. noscript: a message for when JavaScript is off</h2>
+  <p><code>&lt;noscript&gt;</code> shows its content only when JavaScript is disabled or cannot run. Put it where the JavaScript content would have been:</p>
+  <noscript>
+    <p>JavaScript is turned off in your browser, so the live notice board below cannot load. The three latest notices are listed under it instead.</p>
+  </noscript>
+  <p>This is the honest way to handle a page that needs JavaScript. Never leave a blank space where content should be. The fallback below the script in section 2 does the same job for the notice board itself.</p>
+
+  <h2>2. template: copy a notice, do not rewrite it</h2>
+  <p>The template holds one notice card. The small script at the bottom copies it three times, once per notice. Month 3 will explain the JavaScript in full, but the HTML idea is simple: write the pattern once, reuse it many times.</p>
+  <template id="notice-template">
+    <article>
+      <h3>Notice title</h3>
+      <p>Notice text goes here.</p>
+    </article>
+  </template>
+  <div id="notice-board"></div>
+  <noscript>
+    <article>
+      <h3>Admissions open</h3>
+      <p>Admissions are open for the new session. Visit the school office for a form.</p>
+    </article>
+    <article>
+      <h3>Parent teacher meeting</h3>
+      <p>The parent teacher meeting is on Saturday at 10 in the morning.</p>
+    </article>
+  </noscript>
+  <p>Without JavaScript the visitor still sees the two notices in the <code>&lt;noscript&gt;</code> block. With JavaScript the board is filled from the template instead. Either way, nobody sees a blank page.</p>
+
+  <h2>3. slot: a reusable card with your own content</h2>
+  <p>A slot is a hole in a reusable component that you fill with your own content. The component below is defined by the small script at the bottom of this page. It draws a bordered card, and whatever you put between the opening and closing tags shows up where the slot is:</p>
+  <notice-card>
+    <span slot="title">Exam timetable published</span>
+    <span>The final exam timetable is now on the notice board.</span>
+  </notice-card>
+  <p>Slots are part of web components, the browser's own way to build reusable pieces. The School Management System in Month 4 will reuse cards like this for students, teachers and classes, so learning the shape now will pay off later.</p>
+
+  <script>
+    var notices = [
+      { title: "Admissions open", text: "Admissions are open for the new session. Visit the school office for a form." },
+      { title: "Parent teacher meeting", text: "The parent teacher meeting is on Saturday at 10 in the morning." },
+      { title: "Exam timetable published", text: "The final exam timetable is now on the notice board." }
+    ];
+    var board = document.getElementById("notice-board");
+    var template = document.getElementById("notice-template");
+    notices.forEach(function (notice) {
+      var copy = template.content.cloneNode(true);
+      copy.querySelector("h3").textContent = notice.title;
+      copy.querySelector("p").textContent = notice.text;
+      board.appendChild(copy);
+    });
+
+    customElements.define("notice-card", class extends HTMLElement {
+      constructor() {
+        super();
+        var shadow = this.attachShadow({ mode: "open" });
+        shadow.innerHTML = "<div style=\"border: 2px solid #333; padding: 12px; margin: 8px 0;\"><h3><slot name=\"title\">Notice</slot></h3><p><slot></slot></p></div>";
+      }
+    });
+  </script>
+</body>
+</html>

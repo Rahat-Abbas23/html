@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Day 9: image maps with map and area, plus embedding a PDF with object and embed.">
+  <title>Day 9 - Topic 2: Image Maps and Embedded Files</title>
+</head>
+<body>
+  <h1>Day 9: Image maps and embedded files</h1>
+  <p>Day 3 showed images and figures, and Day 4 showed iframes. This file covers two older but still useful ways to make a page interactive: clickable areas inside one image, and showing another file inside your page.</p>
+
+  <h2>1. Image map: one picture, several links</h2>
+  <p>An image map turns parts of a single image into links. The <code>&lt;img&gt;</code> gets <code>usemap="#office-map"</code>, and a <code>&lt;map&gt;</code> with the same name holds the clickable areas:</p>
+  <img src="https://www.w3schools.com/html/workplace.jpg" alt="Office with a computer, a phone and a cup of coffee" usemap="#office-map" width="400" height="379">
+  <map name="office-map">
+    <area shape="rect" coords="34,44,270,350" href="#computer" alt="Computer">
+    <area shape="rect" coords="290,172,333,250" href="#phone" alt="Phone">
+    <area shape="circle" coords="337,300,44" href="#coffee" alt="Cup of coffee">
+  </map>
+  <p>Each <code>&lt;area&gt;</code> is a link. <code>shape</code> can be <code>rect</code>, <code>circle</code> or <code>poly</code> for a shape with many corners. The <code>coords</code> are pixel positions on the image, counted from the top left corner. For a rectangle the four numbers are left, top, right and bottom. For a circle they are centre x, centre y and radius.</p>
+  <p>Give every area an <code>alt</code> text, because that is the link text a screen reader announces. Areas are focusable with a keyboard, so they work without a mouse. The image above is the W3Schools sample image, and the coordinates above match that image, so try clicking each part.</p>
+  <h3 id="computer">Computer</h3>
+  <p>This is where the computer link points.</p>
+  <h3 id="phone">Phone</h3>
+  <p>This is where the phone link points.</p>
+  <h3 id="coffee">Coffee</h3>
+  <p>This is where the coffee link points.</p>
+  <p>Use image maps sparingly. They are good for a simple diagram or a floor plan, like a school campus map, but a set of plain links or buttons is usually clearer, and it is easier to make responsive in Month 2.</p>
+
+  <h2>2. object: show another file inside the page</h2>
+  <p><code>&lt;object&gt;</code> embeds a file, often a PDF, inside your page. Anything you put inside the <code>&lt;object&gt;</code> tags is fallback content, shown only if the file cannot load:</p>
+  <object data="https://www.w3.org/WAI/ER/tests/xhtml/testsuite/resources/pdf/dummy.pdf" type="application/pdf" width="600" height="400">
+    <p>Your browser cannot show this PDF here. <a href="https://www.w3.org/WAI/ER/tests/xhtml/testsuite/resources/pdf/dummy.pdf">Download the PDF instead</a>.</p>
+  </object>
+  <p>Always include that download link as fallback. A visitor on a phone, or with a browser that cannot show PDFs, still needs a way to get the file. That is the same thinking as the fallback text inside <code>&lt;canvas&gt;</code> on Day 4.</p>
+
+  <h2>3. embed: the shorter way to embed</h2>
+  <p><code>&lt;embed&gt;</code> does a similar job in one tag with no fallback content:</p>
+  <embed src="https://www.w3.org/WAI/ER/tests/xhtml/testsuite/resources/pdf/dummy.pdf" type="application/pdf" width="600" height="200">
+  <p>Because <code>&lt;embed&gt;</code> has no fallback, prefer <code>&lt;object&gt;</code> when the file matters, like a school timetable or a fee schedule. Use <code>&lt;embed&gt;</code> only when the embedded file is a nice extra and the page still makes sense without it.</p>
+</body>
+</html>
