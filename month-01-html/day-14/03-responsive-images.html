@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Day 14, Responsive Images</title>
+</head>
+<body>
+<h1>Responsive images with picture and srcset</h1>
+<!-- srcset gives the browser several sizes of one image.
+     sizes tells the browser how wide the image will be shown.
+     picture with source and media swaps to a different image entirely,
+     for example a cropped version on small screens.
+     loading="lazy" delays off screen images until they are near. -->
+<img src="school-800.jpg"
+     srcset="school-400.jpg 400w, school-800.jpg 800w, school-1600.jpg 1600w"
+     sizes="(max-width: 600px) 100vw, 800px"
+     alt="School building" loading="lazy">
+<picture>
+  <source media="(max-width: 600px)" srcset="school-mobile.jpg">
+  <img src="school-wide.jpg" alt="Students in the school yard">
+</picture>
+</body>
+</html>

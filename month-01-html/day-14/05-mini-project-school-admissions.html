@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Day 14 Mini Project, School Admissions</title>
+</head>
+<body>
+<h1>School Admissions Open</h1>
+<!-- Capstone for Day 14. It combines a responsive banner image,
+     an embedded map, a popover for help, and a dialog that confirms
+     the admission enquiry before it is sent. -->
+<img src="admissions-800.jpg"
+     srcset="admissions-400.jpg 400w, admissions-800.jpg 800w"
+     sizes="(max-width: 600px) 100vw, 800px"
+     alt="Admissions open banner" loading="lazy">
+
+<form>
+  <label>Student name <input type="text" name="student" required></label><br>
+  <label>Class
+    <select name="class">
+      <option>Class 1</option>
+      <option>Class 6</option>
+      <option>Class 9</option>
+    </select>
+  </label><br>
+  <label>Parent mobile <input type="tel" name="mobile" required></label><br>
+  <button type="button" id="reviewBtn">Review enquiry</button>
+  <button type="button" popovertarget="admissionHelp">Need help?</button>
+</form>
+
+<div id="admissionHelp" popover>
+  <p>Fill the form and press Review enquiry. The school office will call you back.</p>
+</div>
+
+<dialog id="confirmBox">
+  <h2>Confirm enquiry</h2>
+  <p>Please check the details before sending.</p>
+  <form method="dialog">
+    <button>Go back</button>
+  </form>
+</dialog>
+
+<h2>Find the school</h2>
+<iframe src="https://www.openstreetmap.org/export/embed.html"
+        title="Map to the school" width="600" height="300" loading="lazy"></iframe>
+
+<script>
+  const confirmBox = document.getElementById('confirmBox');
+  document.getElementById('reviewBtn').addEventListener('click', () => confirmBox.showModal());
+</script>
+</body>
+</html>

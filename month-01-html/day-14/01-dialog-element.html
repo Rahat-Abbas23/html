@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Day 14, Dialog Element</title>
+</head>
+<body>
+<h1>The dialog element</h1>
+<!-- dialog is the built in HTML element for modal boxes.
+     showModal() opens it as a modal with a backdrop and focus trapped inside.
+     show() opens it without a backdrop. close() closes it.
+     A form with method="dialog" closes the dialog when submitted. -->
+<button id="openBtn">Open notice</button>
+<dialog id="notice">
+  <h2>School notice</h2>
+  <p>Admissions for the new session are open.</p>
+  <form method="dialog">
+    <button>Close</button>
+  </form>
+</dialog>
+<script>
+  const notice = document.getElementById('notice');
+  document.getElementById('openBtn').addEventListener('click', () => notice.showModal());
+</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Day 14, Iframe Embedding</title>
+</head>
+<body>
+<h1>Embedding with iframe</h1>
+<!-- iframe embeds another page inside this page, for maps and videos.
+     Always give it a title so screen readers can describe it.
+     sandbox limits what the embedded page may do.
+     loading="lazy" delays the embed until it is near the screen.
+     referrerpolicy controls how much address information is shared. -->
+<iframe src="https://www.openstreetmap.org/export/embed.html"
+        title="Map of Gilgit"
+        width="600" height="350"
+        loading="lazy"
+        sandbox="allow-scripts allow-same-origin"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+</body>
+</html>
