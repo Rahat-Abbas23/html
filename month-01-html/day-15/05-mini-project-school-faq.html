@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Day 15 Mini Project, School FAQ</title>
+</head>
+<body>
+<h1>School Admissions, Questions and Answers</h1>
+<!-- Capstone for Day 15. It combines details and summary for FAQs,
+     a progress bar for seats filled, a meter for last year results,
+     a figure with caption, and time and data for dates and codes. -->
+<figure>
+  <img src="school-front.jpg" alt="Front view of the school building">
+  <figcaption>Our school building in Gilgit.</figcaption>
+</figure>
+
+<p>Admissions close on <time datetime="2026-12-20">20 December 2026</time>.</p>
+<label>Seats filled in Class 6
+  <progress value="35" max="50">35 of 50</progress>
+</label>
+<br>
+<label>Board result last year
+  <meter value="94" min="0" max="100" low="50" high="85" optimum="100">94 percent</meter>
+</label>
+
+<details>
+  <summary>Which classes have admissions open?</summary>
+  <p>Class 1, Class 6 and Class 9. Course code <data value="ADM-2026">ADM 2026</data>.</p>
+</details>
+<details>
+  <summary>What documents are needed?</summary>
+  <p>B form copy, father CNIC copy, last result card and two photos.</p>
+</details>
+<details>
+  <summary>When does the new session start?</summary>
+  <p>The session starts on <time datetime="2027-03-01">1 March 2027</time>.</p>
+</details>
+</body>
+</html>
