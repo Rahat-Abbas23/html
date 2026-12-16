@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Day 16, Form Validation Attributes</title>
+</head>
+<body>
+<h1>Built in form validation</h1>
+<!-- required stops empty submission.
+     type email and type tel check the basic shape of the value.
+     minlength, maxlength, min and max set allowed ranges.
+     pattern checks the value against a regular expression.
+     The browser shows its own message, no JavaScript needed. -->
+<form>
+  <label>Parent email
+    <input type="email" name="email" required>
+  </label><br>
+  <label>Mobile number
+    <input type="tel" name="mobile" pattern="[0-9]{11}" required>
+  </label><br>
+  <label>Student age
+    <input type="number" name="age" min="4" max="20" required>
+  </label><br>
+  <label>Short note
+    <input type="text" name="note" maxlength="100">
+  </label><br>
+  <button type="submit">Send enquiry</button>
+</form>
+</body>
+</html>

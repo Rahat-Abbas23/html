@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our School Gilgit, Admissions Open</title>
+<meta name="description" content="Admissions open at Our School Gilgit for Class 1, Class 6 and Class 9.">
+<meta property="og:title" content="Admissions Open, Our School Gilgit">
+<meta property="og:type" content="website">
+</head>
+<body>
+<!-- Capstone for Day 16. It combines semantic landmarks, meta tags,
+     accessible labels and built in form validation on one homepage. -->
+<header>
+  <h1>Our School Gilgit</h1>
+  <nav aria-label="Main">
+    <a href="#">Home</a>
+    <a href="#">Admissions</a>
+    <a href="#">Results</a>
+    <a href="#">Contact</a>
+  </nav>
+</header>
+<main>
+  <article>
+    <h2>Admissions open for the new session</h2>
+    <p>Admissions are open for Class 1, Class 6 and Class 9.</p>
+  </article>
+  <section>
+    <h2>Admission enquiry</h2>
+    <form>
+      <label for="parentName">Parent name</label>
+      <input id="parentName" type="text" required><br>
+      <label for="parentMobile">Mobile number</label>
+      <input id="parentMobile" type="tel" pattern="[0-9]{11}" required><br>
+      <label for="parentEmail">Email</label>
+      <input id="parentEmail" type="email" required><br>
+      <button type="submit">Send enquiry</button>
+    </form>
+  </section>
+  <aside>
+    <h2>Notice</h2>
+    <p role="alert">Admissions close on 20 December 2026.</p>
+  </aside>
+</main>
+<footer>
+  <p>Our School, Jalalabad, Gilgit.</p>
+</footer>
+</body>
+</html>

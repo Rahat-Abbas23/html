@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Day 16, Accessibility and ARIA</title>
+</head>
+<body>
+<h1>Accessibility and ARIA basics</h1>
+<!-- Semantic HTML is accessible by default, so use real buttons,
+     labels and headings first.
+     aria-label names an element when visible text is not enough.
+     aria-hidden hides decoration from screen readers.
+     role describes what an element is when no native element fits.
+     Never use ARIA to fix what a proper element already does. -->
+<button aria-label="Close notice">X</button>
+<p><span aria-hidden="true">★</span> Rated 5 out of 5 by parents.</p>
+<div role="alert">Admissions close on 20 December.</div>
+<label for="studentName">Student name</label>
+<input id="studentName" type="text">
+</body>
+</html>
