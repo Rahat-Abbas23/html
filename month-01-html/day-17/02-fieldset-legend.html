@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Day 17, Fieldset and Legend</title>
+</head>
+<body>
+<h1>Fieldset and legend</h1>
+<!-- fieldset groups related form controls.
+     legend is the group heading and screen readers read it
+     with every control in the group.
+     Radio buttons in one group must share the same name.
+     disabled on a fieldset disables everything inside it. -->
+<form>
+  <fieldset>
+    <legend>Student details</legend>
+    <label>Name <input type="text" name="name"></label><br>
+    <label>Class <input type="text" name="class"></label>
+  </fieldset>
+  <fieldset>
+    <legend>Transport</legend>
+    <label><input type="radio" name="transport" value="bus"> School bus</label>
+    <label><input type="radio" name="transport" value="own"> Own transport</label>
+  </fieldset>
+  <button type="submit">Save</button>
+</form>
+</body>
+</html>

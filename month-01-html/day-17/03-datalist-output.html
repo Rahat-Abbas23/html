@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Day 17, Datalist and Output</title>
+</head>
+<body>
+<h1>Datalist and output</h1>
+<!-- datalist gives suggestions for a text input while still
+     allowing any typed value, unlike select which forces a choice.
+     output shows a calculated result and can name the inputs
+     it depends on with the for attribute. -->
+<form oninput="total.value = Number(fee.value) + Number(books.value)">
+  <label>City
+    <input type="text" name="city" list="cities">
+  </label>
+  <datalist id="cities">
+    <option value="Gilgit"></option>
+    <option value="Skardu"></option>
+    <option value="Chilas"></option>
+    <option value="Hunza"></option>
+  </datalist>
+  <br>
+  <label>Monthly fee <input type="number" name="fee" value="5000"></label><br>
+  <label>Books <input type="number" name="books" value="2000"></label><br>
+  <p>Total: <output name="total" for="fee books">7000</output> rupees</p>
+</form>
+</body>
+</html>

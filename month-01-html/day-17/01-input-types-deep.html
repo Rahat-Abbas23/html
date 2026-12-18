@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Day 17, More Input Types</title>
+</head>
+<body>
+<h1>Useful input types</h1>
+<!-- date, time and month open pickers on mobile.
+     color opens a colour picker.
+     range is a slider, pair it with output to show the value.
+     search looks like text but browsers add a clear button.
+     Choosing the right type gives free validation and better keyboards. -->
+<form>
+  <label>Date of birth <input type="date" name="dob"></label><br>
+  <label>Class time <input type="time" name="time"></label><br>
+  <label>School colour <input type="color" name="colour" value="#ff6b00"></label><br>
+  <label>Satisfaction <input type="range" name="rating" min="1" max="10" value="8"></label><br>
+  <label>Search students <input type="search" name="q"></label>
+</form>
+</body>
+</html>

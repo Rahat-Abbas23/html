@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Day 17 Mini Project, Admission Form</title>
+</head>
+<body>
+<h1>School Admission Form</h1>
+<!-- Capstone for Day 17. It combines fieldset groups, date and
+     range inputs, a datalist for city, an output total for fees,
+     and an address block for the school office. -->
+<form oninput="total.value = Number(fee.value) + Number(admission.value)">
+  <fieldset>
+    <legend>Student details</legend>
+    <label>Student name <input type="text" name="student" required></label><br>
+    <label>Date of birth <input type="date" name="dob" required></label><br>
+    <label>City
+      <input type="text" name="city" list="cities">
+    </label>
+    <datalist id="cities">
+      <option value="Gilgit"></option>
+      <option value="Danyore"></option>
+      <option value="Jalalabad"></option>
+    </datalist>
+  </fieldset>
+  <fieldset>
+    <legend>Class and transport</legend>
+    <label><input type="radio" name="class" value="1"> Class 1</label>
+    <label><input type="radio" name="class" value="6"> Class 6</label>
+    <label><input type="radio" name="class" value="9"> Class 9</label><br>
+    <label>Bus distance in km
+      <input type="range" name="distance" min="1" max="30" value="5">
+    </label>
+  </fieldset>
+  <fieldset>
+    <legend>Fees</legend>
+    <label>Monthly fee <input type="number" name="fee" value="5000"></label><br>
+    <label>Admission fee <input type="number" name="admission" value="10000"></label>
+    <p>First payment: <output name="total" for="fee admission">15000</output> rupees</p>
+  </fieldset>
+  <button type="submit">Submit admission form</button>
+</form>
+<address>
+  Admission office, Our School, Jalalabad, Gilgit. Phone 03118924234.
+</address>
+</body>
+</html>
