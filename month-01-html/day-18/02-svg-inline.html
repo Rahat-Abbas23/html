@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Day 18, Inline SVG</title>
+</head>
+<body>
+<h1>Inline SVG</h1>
+<!-- SVG is vector graphics written as HTML tags.
+     It stays sharp at any size, unlike canvas pixels.
+     viewBox defines its own coordinate system, so one drawing
+     scales to any width.
+     role img and a title element make it accessible. -->
+<svg width="300" height="160" viewBox="0 0 300 160" role="img">
+  <title>School building icon</title>
+  <rect x="60" y="60" width="180" height="90" fill="#0e2f56"></rect>
+  <polygon points="40,60 150,10 260,60" fill="#ff6b00"></polygon>
+  <rect x="135" y="100" width="30" height="50" fill="#ffffff"></rect>
+  <circle cx="150" cy="45" r="12" fill="#ffffff"></circle>
+</svg>
+<p>Use SVG for logos and icons, canvas for games and live charts.</p>
+</body>
+</html>

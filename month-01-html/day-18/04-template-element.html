@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Day 18, Template Element</title>
+</head>
+<body>
+<h1>Template element</h1>
+<!-- template holds HTML that the browser does not render.
+     JavaScript clones it whenever a new copy is needed.
+     Perfect for repeated cards, rows and list items,
+     because the markup lives in HTML, not in strings. -->
+<template id="student-card">
+  <article>
+    <h2 class="name"></h2>
+    <p class="class"></p>
+  </article>
+</template>
+<div id="cards"></div>
+<script>
+  const students = [
+    { name: 'Ali', cls: 'Class 6' },
+    { name: 'Fatima', cls: 'Class 9' }
+  ];
+  const tpl = document.getElementById('student-card');
+  const box = document.getElementById('cards');
+  students.forEach(function (s) {
+    const copy = tpl.content.cloneNode(true);
+    copy.querySelector('.name').textContent = s.name;
+    copy.querySelector('.class').textContent = s.cls;
+    box.appendChild(copy);
+  });
+</script>
+</body>
+</html>

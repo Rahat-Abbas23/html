@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Day 18, Canvas Basics</title>
+</head>
+<body>
+<h1>Canvas basics</h1>
+<!-- canvas is a drawing surface. HTML only gives the empty box,
+     JavaScript draws shapes, charts and games inside it.
+     Always set width and height attributes, CSS size alone
+     stretches the drawing.
+     Fallback text inside canvas shows in very old browsers. -->
+<canvas id="board" width="400" height="200" style="border:1px solid #333">
+  Your browser does not support canvas.
+</canvas>
+<script>
+  const ctx = document.getElementById('board').getContext('2d');
+  ctx.fillStyle = '#ff6b00';
+  ctx.fillRect(20, 20, 120, 80);
+  ctx.fillStyle = '#0e2f56';
+  ctx.beginPath();
+  ctx.arc(260, 70, 45, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.font = '20px sans-serif';
+  ctx.fillText('School chart', 20, 160);
+</script>
+</body>
+</html>

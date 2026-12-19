@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Day 18, Picture and Source</title>
+</head>
+<body>
+<h1>Picture element</h1>
+<!-- picture lets the browser choose an image by screen size
+     or format support. The browser checks source elements
+     top to bottom and uses the first match.
+     The img inside is the fallback and holds the alt text.
+     Day 14 covered srcset on img, picture goes further by
+     allowing a completely different crop per screen. -->
+<picture>
+  <source media="(max-width: 600px)" srcset="school-small.jpg">
+  <source media="(max-width: 1000px)" srcset="school-medium.jpg">
+  <img src="school-large.jpg" alt="Our school building" width="800">
+</picture>
+<p>Phones download the small file, desktops get the large one.</p>
+</body>
+</html>

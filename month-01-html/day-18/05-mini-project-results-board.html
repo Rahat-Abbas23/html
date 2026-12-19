@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Day 18 Mini Project, Results Board</title>
+</head>
+<body>
+<h1>School Results Board</h1>
+<!-- Capstone for Day 18. An SVG school icon, a canvas bar
+     chart of class averages drawn with JavaScript, and a
+     template that stamps out one card per top student. -->
+<svg width="120" height="70" viewBox="0 0 300 160" role="img">
+  <title>School icon</title>
+  <rect x="60" y="60" width="180" height="90" fill="#0e2f56"></rect>
+  <polygon points="40,60 150,10 260,60" fill="#ff6b00"></polygon>
+</svg>
+<h2>Class average marks</h2>
+<canvas id="chart" width="420" height="220" style="border:1px solid #ccc">
+  Chart not supported.
+</canvas>
+<h2>Top students</h2>
+<template id="top-card">
+  <article>
+    <h3 class="name"></h3>
+    <p class="marks"></p>
+  </article>
+</template>
+<div id="tops"></div>
+<script>
+  const ctx = document.getElementById('chart').getContext('2d');
+  const data = [72, 85, 64, 90];
+  const labels = ['Class 6', 'Class 7', 'Class 8', 'Class 9'];
+  data.forEach(function (value, i) {
+    const h = value * 1.8;
+    ctx.fillStyle = i % 2 ? '#0e2f56' : '#ff6b00';
+    ctx.fillRect(30 + i * 95, 190 - h, 60, h);
+    ctx.fillStyle = '#000';
+    ctx.font = '14px sans-serif';
+    ctx.fillText(labels[i], 30 + i * 95, 210);
+    ctx.fillText(value, 50 + i * 95, 180 - h);
+  });
+  const tops = [
+    { name: 'Fatima', marks: 'Class 9, 96 percent' },
+    { name: 'Ali', marks: 'Class 6, 94 percent' }
+  ];
+  const tpl = document.getElementById('top-card');
+  const box = document.getElementById('tops');
+  tops.forEach(function (s) {
+    const copy = tpl.content.cloneNode(true);
+    copy.querySelector('.name').textContent = s.name;
+    copy.querySelector('.marks').textContent = s.marks;
+    box.appendChild(copy);
+  });
+</script>
+</body>
+</html>
