@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><title>CSS Day 1, Box Model</title>
+<style>
+/* Every element is a box: content, padding, border, margin.
+   box-sizing border-box makes width include padding and border. */
+* { box-sizing: border-box; }
+.card { width: 300px; padding: 20px; border: 2px solid #ff6b00; margin: 16px auto; }
+.card h2 { margin-top: 0; }
+</style></head>
+<body>
+<div class="card"><h2>Student card</h2><p>Width stays 300px including padding and border.</p></div>
+</body></html>
